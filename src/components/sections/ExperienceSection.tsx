@@ -46,15 +46,14 @@ export function ExperienceSection() {
         }
 
         gsap.from("[data-exp-card]", {
-          y: 20,
-          opacity: 0,
+          y: 16,
           duration: 0.55,
-          stagger: 0.1,
+          stagger: 0.08,
           ease: "power2.out",
-          clearProps: "transform,opacity",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 78%",
+            start: "top 82%",
             once: true,
           },
         });
@@ -70,7 +69,7 @@ export function ExperienceSection() {
     <section
       id="experience"
       ref={sectionRef}
-      className="cv-section border-b border-[var(--border-subtle)] py-20 sm:py-24"
+      className="border-b border-[var(--border-subtle)] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}

@@ -115,7 +115,7 @@
   }
 }
 
-/* Fallback for browsers without light-dark() when explicitly toggled to light */
+/* Fallback for browsers without light-dark() when explicitly toggled to light or system-light */
 @supports not (color: light-dark(white, black)) {
   :root[data-theme="light"] {
     --bg-canvas: var(--bg-canvas-light);
@@ -136,6 +136,29 @@
     --grid-line: var(--grid-line-light);
     --scrollbar-track: var(--scrollbar-track-light);
     --scrollbar-thumb: var(--scrollbar-thumb-light);
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root[data-theme="system"] {
+      --bg-canvas: var(--bg-canvas-light);
+      --bg-surface: var(--bg-surface-light);
+      --bg-surface-2: var(--bg-surface-2-light);
+      --bg-glass: var(--bg-glass-light);
+      --border-subtle: var(--border-subtle-light);
+      --border-strong: var(--border-strong-light);
+      --text-primary: var(--text-primary-light);
+      --text-secondary: var(--text-secondary-light);
+      --text-muted: var(--text-muted-light);
+      --accent-primary: var(--accent-primary-light);
+      --accent-primary-ink: var(--accent-primary-ink-light);
+      --accent-secondary: var(--accent-secondary-light);
+      --accent-warm: var(--accent-warm-light);
+      --accent-danger: var(--accent-danger-light);
+      --spotlight-glow: var(--spotlight-light);
+      --grid-line: var(--grid-line-light);
+      --scrollbar-track: var(--scrollbar-track-light);
+      --scrollbar-thumb: var(--scrollbar-thumb-light);
+    }
   }
 }
 

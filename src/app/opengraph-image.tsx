@@ -1,8 +1,6 @@
 import { ImageResponse } from "next/og";
 import { PROFILE } from "@/lib/data";
 
-export const runtime = "edge";
-
 export const alt = `${PROFILE.name} — ${PROFILE.title}`;
 export const size = {
   width: 1200,
@@ -51,24 +49,26 @@ export default function OpenGraphImage() {
           >
             {PROFILE.brand}
           </div>
-          <div style={{ fontSize: "20px", color: "#b0b7c6" }}>
-            {PROFILE.location} · {PROFILE.yearsExperience}
+          <div style={{ display: "flex", fontSize: "20px", color: "#b0b7c6" }}>
+            {`${PROFILE.location} · ${PROFILE.yearsExperience}`}
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
+              display: "flex",
               fontSize: "24px",
               letterSpacing: "0.14em",
               textTransform: "uppercase",
               color: "#34d399",
             }}
           >
-            {PROFILE.currentRole} @ {PROFILE.currentCompany}
+            {`${PROFILE.currentRole} @ ${PROFILE.currentCompany}`}
           </div>
           <div
             style={{
+              display: "flex",
               fontSize: "68px",
               fontWeight: 700,
               lineHeight: 1.06,
@@ -79,20 +79,21 @@ export default function OpenGraphImage() {
           </div>
           <div
             style={{
+              display: "flex",
               fontSize: "30px",
               lineHeight: 1.35,
               color: "#b0b7c6",
               maxWidth: "960px",
             }}
           >
-            Full Stack Software Engineer — TypeScript, Next.js, Go, NestJS, FastAPI, RAG & AWS Microservices
+            Full Stack Software Engineer — TypeScript, Next.js, Go, NestJS, FastAPI, RAG &amp; AWS Microservices
           </div>
         </div>
 
         <div
           style={{
             display: "flex",
-            gap: "24px",
+            gap: "32px",
             borderTop: "1px solid rgba(255,255,255,0.14)",
             paddingTop: "28px",
             fontSize: "22px",
