@@ -1,0 +1,160 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 9031 >>
+stream
+BT /F2 19.50 Tf 0.050 0.070 0.100 rg 1 0 0 1 44.00 752.00 Tm (AASHISH KHANAL) Tj ET
+BT /F2 10.80 Tf 0.020 0.360 0.560 rg 1 0 0 1 44.00 737.00 Tm (Full Stack Software Engineer) Tj ET
+BT /F1 8.90 Tf 0.250 0.290 0.350 rg 1 0 0 1 44.00 723.50 Tm (Kathmandu, Nepal  |  +977-9867842300  |  ashish24khanal@gmail.com) Tj ET
+BT /F1 8.90 Tf 0.250 0.290 0.350 rg 1 0 0 1 44.00 712.00 Tm (linkedin.com/in/aashish-khanal-44902a179  |  github.com/ashish44khanal  |  askcanvas.site) Tj ET
+BT /F2 9.80 Tf 0.020 0.360 0.560 rg 1 0 0 1 44.00 699.00 Tm (PROFESSIONAL SUMMARY) Tj ET
+q 0.80 w 0.020 0.360 0.560 RG 44.00 695.00 m 568.00 695.00 l S Q
+BT /F1 9.00 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 682.50 Tm (Versatile and adaptive Full Stack Software Engineer with 5+ years of experience designing and delivering) Tj ET
+BT /F1 9.00 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 670.50 Tm (end-to-end web and AI-powered solutions across multiple domains, including travel ticketing, e-commerce,) Tj ET
+BT /F1 9.00 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 658.50 Tm (digital media, and AI platforms. Specialized in high-performance frontend architecture using TypeScript,) Tj ET
+BT /F1 9.00 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 646.50 Tm (React, and Next.js, backed by microservices architectures built with NestJS, FastAPI, and PostgreSQL and) Tj ET
+BT /F1 9.00 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 634.50 Tm (cloud deployment on AWS and Docker. Experienced in event-driven design, observability, and cost-efficient) Tj ET
+BT /F1 9.00 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 622.50 Tm (cloud infrastructure. A quick learner who owns projects from product design through deployment,) Tj ET
+BT /F1 9.00 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 610.50 Tm (integrating LLM and RAG capabilities to build intelligent user experiences. Great team player who leads) Tj ET
+BT /F1 9.00 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 598.50 Tm (by mentoring engineers, conducting code reviews, and collaborating closely with cross-functional) Tj ET
+BT /F1 9.00 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 586.50 Tm (stakeholders.) Tj ET
+BT /F2 9.80 Tf 0.020 0.360 0.560 rg 1 0 0 1 44.00 567.50 Tm (TECHNICAL SKILLS) Tj ET
+q 0.80 w 0.020 0.360 0.560 RG 44.00 563.50 m 568.00 563.50 l S Q
+BT /F1 8.70 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 551.00 Tm (Languages: JavaScript, TypeScript, Python, Go, SQL, HTML, CSS) Tj ET
+BT /F1 8.70 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 538.40 Tm (Frontend: React.js, Next.js, Tailwind CSS, TanStack Query, TanStack Table, Redux Toolkit, React Hook) Tj ET
+BT /F1 8.70 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 527.00 Tm (Form, Zod, shadcn/ui, ECharts, Headless UI) Tj ET
+BT /F1 8.70 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 514.40 Tm (Backend: Microservices, Event-Driven Architecture, Node.js, Express.js, NestJS, FastAPI, RabbitMQ, Redis,) Tj ET
+BT /F1 8.70 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 503.00 Tm (Redis Streams, Server-Sent Events \(SSE\), GraphQL) Tj ET
+BT /F1 8.70 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 490.40 Tm (AI / Machine Learning: LangChain, Retrieval-Augmented Generation \(RAG\), Vector Embeddings, Vector) Tj ET
+BT /F1 8.70 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 479.00 Tm (Databases, Hugging Face, LLM Integration \(Gemini\), Pydantic) Tj ET
+BT /F1 8.70 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 466.40 Tm (Database: PostgreSQL) Tj ET
+BT /F1 8.70 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 453.80 Tm (Cloud & DevOps: AWS \(EC2, ECS, ECR, ALB, VPC, S3, CloudFront, Lambda, RDS, IAM, Route 53\), Docker, GitHub) Tj ET
+BT /F1 8.70 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 442.40 Tm (Actions \(CI/CD\), Cloudflare Pages) Tj ET
+BT /F1 8.70 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 429.80 Tm (Observability: Grafana Loki, Prometheus, Grafana Tempo) Tj ET
+BT /F1 8.70 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 417.20 Tm (Architecture & Tools: Microservices Architecture, Event-Driven Architecture, Monorepos, Design Systems,) Tj ET
+BT /F1 8.70 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 405.80 Tm (Component Libraries, Vite, Webpack, npm, pnpm) Tj ET
+BT /F1 8.70 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 393.20 Tm (Testing: Jest) Tj ET
+BT /F1 8.70 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 380.60 Tm (Leadership & Soft Skills: Technical Mentorship, Code Reviews, Agile/Scrum, Technical Documentation,) Tj ET
+BT /F1 8.70 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 369.20 Tm (Cross-functional Collaboration, Stakeholder Management, Team Culture, Adaptability) Tj ET
+BT /F2 9.80 Tf 0.020 0.360 0.560 rg 1 0 0 1 44.00 349.60 Tm (PROFESSIONAL EXPERIENCE) Tj ET
+q 0.80 w 0.020 0.360 0.560 RG 44.00 345.60 m 568.00 345.60 l S Q
+BT /F2 9.60 Tf 0.060 0.080 0.110 rg 1 0 0 1 44.00 333.10 Tm (Lead Software Engineer  |  Metalogic Pvt. Ltd.) Tj ET
+BT /F2 8.60 Tf 0.280 0.320 0.390 rg 1 0 0 1 484.30 333.10 Tm (May 2026 - Present) Tj ET
+BT /F2 9.00 Tf 0.020 0.360 0.560 rg 1 0 0 1 48.00 320.60 Tm (-) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 320.60 Tm (Took technical ownership of the backend, designing and implementing a microservices architecture.) Tj ET
+BT /F2 9.00 Tf 0.020 0.360 0.560 rg 1 0 0 1 48.00 309.00 Tm (-) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 309.00 Tm (Built and launched a full-fledged flight booking system, now live in production and handling 20+) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 297.40 Tm (reservations daily.) Tj ET
+BT /F2 9.00 Tf 0.020 0.360 0.560 rg 1 0 0 1 48.00 285.80 Tm (-) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 285.80 Tm (Improved the performance of notifications and other heavy computations by implementing an event-) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 274.20 Tm (driven microservices architecture that delegates work to separate workers.) Tj ET
+BT /F2 9.00 Tf 0.020 0.360 0.560 rg 1 0 0 1 48.00 262.60 Tm (-) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 262.60 Tm (Implemented an observability stack to make the application production-ready.) Tj ET
+BT /F2 9.00 Tf 0.020 0.360 0.560 rg 1 0 0 1 48.00 251.00 Tm (-) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 251.00 Tm (Built key financial features, including payout management that calculates, distributes, and) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 239.40 Tm (automates owner and platform commissions for each ticket.) Tj ET
+BT /F2 9.00 Tf 0.020 0.360 0.560 rg 1 0 0 1 48.00 227.80 Tm (-) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 227.80 Tm (Reduced AWS billing by 30% by scheduling UAT and development servers to shut down using Amazon) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 216.20 Tm (EventBridge, and by adding new services on AWS Lambda and Auto Scaling Groups with ECS.) Tj ET
+BT /F2 9.00 Tf 0.020 0.360 0.560 rg 1 0 0 1 48.00 204.60 Tm (-) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 204.60 Tm (Designed and built a design system and shared component library used across multiple portals,) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 193.00 Tm (reducing development and maintenance time for common components by almost 70%.) Tj ET
+BT /F2 9.00 Tf 0.020 0.360 0.560 rg 1 0 0 1 48.00 181.40 Tm (-) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 181.40 Tm (Worked closely with the product designer on the frontend to design and develop features that make) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 169.80 Tm (the user experience simpler.) Tj ET
+BT /F2 9.00 Tf 0.020 0.360 0.560 rg 1 0 0 1 48.00 158.20 Tm (-) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 158.20 Tm (Partnered with the business development team to discuss feature requests and plan delivery across) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 146.60 Tm (the engineering team.) Tj ET
+BT /F2 9.60 Tf 0.060 0.080 0.110 rg 1 0 0 1 44.00 131.50 Tm (Software Engineer III - Senior Software Engineer I  |  Fusemachines Nepal Pvt. Ltd.) Tj ET
+BT /F2 8.60 Tf 0.280 0.320 0.390 rg 1 0 0 1 470.35 131.50 Tm (May 2023 - April 2026) Tj ET
+BT /F2 9.00 Tf 0.020 0.360 0.560 rg 1 0 0 1 48.00 119.00 Tm (-) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 119.00 Tm (Frontend developer on AI Studio, a unified platform for integrating and managing diverse AI) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 107.40 Tm (engines; delivered core features end to end with React, TanStack Query and Table, Tailwind CSS,) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 95.80 Tm (ECharts, and SSE.) Tj ET
+BT /F2 9.00 Tf 0.020 0.360 0.560 rg 1 0 0 1 48.00 84.20 Tm (-) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 84.20 Tm (Ran internal knowledge-sharing sessions on Retrieval-Augmented Generation \(RAG\), enabling the) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 72.60 Tm (engineering team to build RAG-based solutions and improving team efficiency.) Tj ET
+BT /F2 9.00 Tf 0.020 0.360 0.560 rg 1 0 0 1 48.00 61.00 Tm (-) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 61.00 Tm (Researched AI and emerging technologies, learning RAG and building hands-on projects around it.) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Length 5088 >>
+stream
+BT /F2 9.60 Tf 0.060 0.080 0.110 rg 1 0 0 1 44.00 752.00 Tm (Software Engineer I  |  Coding Mountain) Tj ET
+BT /F2 8.60 Tf 0.280 0.320 0.390 rg 1 0 0 1 447.10 752.00 Tm (November 2022 - April 2023) Tj ET
+BT /F2 9.00 Tf 0.020 0.360 0.560 rg 1 0 0 1 48.00 739.50 Tm (-) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 739.50 Tm (Learned from senior engineers while contributing to production-ready products, including SALT and) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 727.90 Tm (MILAP.) Tj ET
+BT /F2 9.60 Tf 0.060 0.080 0.110 rg 1 0 0 1 44.00 712.80 Tm (Associate Software Engineer  |  VIP Group Nepal Pvt. Ltd.) Tj ET
+BT /F2 8.60 Tf 0.280 0.320 0.390 rg 1 0 0 1 437.80 712.80 Tm (January 2022 - November 2023) Tj ET
+BT /F2 9.00 Tf 0.020 0.360 0.560 rg 1 0 0 1 48.00 700.30 Tm (-) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 700.30 Tm (Contributed at the full-stack level to Sikkai, an e-learning platform, across both frontend and) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 58.00 688.70 Tm (backend features.) Tj ET
+BT /F2 9.80 Tf 0.020 0.360 0.560 rg 1 0 0 1 44.00 666.60 Tm (KEY PROJECTS) Tj ET
+q 0.80 w 0.020 0.360 0.560 RG 44.00 662.60 m 568.00 662.60 l S Q
+BT /F2 9.50 Tf 0.060 0.080 0.110 rg 1 0 0 1 44.00 650.10 Tm (Eyaatri - End-to-End Bus & Flight Booking Platform \(Nepal\)) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 638.60 Tm (Lead Developer and end-to-end owner of product design, microservices architecture, AWS infrastructure,) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 627.00 Tm (deployment, and engineering team delivery. Built booking, organization management, fare and schedule) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 615.40 Tm (management, ticketing, and billing modules.) Tj ET
+BT /F2 8.40 Tf 0.020 0.360 0.560 rg 1 0 0 1 44.00 603.80 Tm (Technologies: Go, Redis, Next.js, React.js, PostgreSQL, AWS, GitHub Actions, Claude Code) Tj ET
+BT /F2 9.50 Tf 0.060 0.080 0.110 rg 1 0 0 1 44.00 589.10 Tm (E-Comm Scraper - High-Performance Data Extraction Engine) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 577.60 Tm (Lead Developer who designed the microservices architecture and AI-driven parsing logic. Built a) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 566.00 Tm (resilient pipeline that processes 800+ authenticated records in under 4 hours across Amazon, Wayfair,) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 554.40 Tm (and Upwork, with session management and anti-bot mitigation at scale.) Tj ET
+BT /F2 8.40 Tf 0.020 0.360 0.560 rg 1 0 0 1 44.00 542.80 Tm (Technologies: Redis Streams, LLMs \(dynamic parsing\), residential proxies, browser fingerprinting,) Tj ET
+BT /F2 8.40 Tf 0.020 0.360 0.560 rg 1 0 0 1 44.00 531.60 Tm (nodriver, rnet, OTP automation) Tj ET
+BT /F2 9.50 Tf 0.060 0.080 0.110 rg 1 0 0 1 44.00 516.90 Tm (Sellish - AI-Powered Product Listing Mobile Application) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 505.40 Tm (Led backend and ML pipeline development. Used Gemini 2.5 Flash for image data extraction and Google SERP) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 493.80 Tm (API for competitive pricing, with real-time progress updates via SSE and product publishing to eBay and) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 482.20 Tm (Amazon.) Tj ET
+BT /F2 8.40 Tf 0.020 0.360 0.560 rg 1 0 0 1 44.00 470.60 Tm (Technologies: FastAPI, LangChain, Pydantic, SerpAPI, SSE, RabbitMQ, AWS S3, Gemini 2.5 Flash) Tj ET
+BT /F2 9.50 Tf 0.060 0.080 0.110 rg 1 0 0 1 44.00 455.90 Tm (Time Magazine - Digital Publishing Platform) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 444.40 Tm (Revamped the customer-facing application with Next.js 14 and GraphQL, collaborated with the Parse.ly) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 432.80 Tm (team to integrate AI-driven, user-specific content recommendations, and published new editorial) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 421.20 Tm (collections via WordPress VIP. Independently architected and implemented the article recommendation) Tj ET
+BT /F1 8.90 Tf 0.180 0.210 0.270 rg 1 0 0 1 44.00 409.60 Tm (system using the third-party Parse.ly platform.) Tj ET
+BT /F2 8.40 Tf 0.020 0.360 0.560 rg 1 0 0 1 44.00 398.00 Tm (Technologies: Next.js 14, GraphQL, Apollo Client, WordPress VIP) Tj ET
+BT /F2 9.80 Tf 0.020 0.360 0.560 rg 1 0 0 1 44.00 376.30 Tm (EDUCATION & LANGUAGES) Tj ET
+q 0.80 w 0.020 0.360 0.560 RG 44.00 372.30 m 568.00 372.30 l S Q
+BT /F2 9.10 Tf 0.080 0.090 0.120 rg 1 0 0 1 44.00 359.80 Tm (Bachelor of Computer Information Systems  |  Pokhara University, Nepal) Tj ET
+BT /F1 8.90 Tf 0.280 0.320 0.390 rg 1 0 0 1 514.00 359.80 Tm (2015 - 2022) Tj ET
+BT /F2 9.10 Tf 0.080 0.090 0.120 rg 1 0 0 1 44.00 347.80 Tm (+2 in Science  |  Tilottama Campus, Butwal, Nepal) Tj ET
+BT /F1 8.90 Tf 0.280 0.320 0.390 rg 1 0 0 1 514.00 347.80 Tm (2012 - 2024) Tj ET
+BT /F1 9.00 Tf 0.080 0.090 0.120 rg 1 0 0 1 44.00 334.80 Tm (Languages: Nepali \(Native\)  |  English \(Fluent\)  |  Hindi \(Fluent\)) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 4 0 R >>
+endobj
+7 0 obj
+<< /Type /Pages /Kids [5 0 R 6 0 R] /Count 2 >>
+endobj
+8 0 obj
+<< /Type /Catalog /Pages 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000160 00000 n 
+0000009243 00000 n 
+0000014383 00000 n 
+0000014519 00000 n 
+0000014655 00000 n 
+0000014718 00000 n 
+trailer
+<< /Size 9 /Root 8 0 R >>
+startxref
+14767
+%%EOF
