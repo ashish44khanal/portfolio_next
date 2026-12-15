@@ -34,12 +34,12 @@ export function HeroSection() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Editorial Intro — CSS compositor-only entrance, visible on frame 1 for optimal LCP */}
           <div className="lg:col-span-8">
-            <div className="inline-flex items-center gap-2 font-mono text-xs text-[var(--text-secondary)]">
-              <span className="relative flex h-2 w-2" aria-hidden="true">
+            <div className="inline-flex max-w-full items-start gap-2 font-mono text-[11px] text-[var(--text-secondary)] sm:items-center sm:text-xs">
+              <span className="relative mt-1 flex h-2 w-2 shrink-0 sm:mt-0" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--accent-secondary)] opacity-75 motion-safe:animate-ping" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-secondary)]" />
               </span>
-              <span>
+              <span className="min-w-0 leading-relaxed">
                 {PROFILE.currentRole} · {PROFILE.currentCompany} · {PROFILE.location}
               </span>
             </div>
@@ -47,7 +47,7 @@ export function HeroSection() {
             <h1
               id="hero-heading"
               tabIndex={-1}
-              className="mt-5 font-display text-[clamp(2.4rem,5vw,4.15rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[var(--text-primary)] outline-none"
+              className="mt-5 font-display text-[clamp(1.95rem,5.2vw,4.15rem)] font-bold leading-[1.08] tracking-[-0.035em] text-[var(--text-primary)] outline-none sm:leading-[1.06]"
             >
               {PROFILE.headline}
             </h1>
@@ -78,7 +78,7 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-4 py-2 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-4 py-2 text-left font-mono text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
               >
                 <AnimatePresence mode="wait" initial={false}>
                   {copiedEmail ? (
@@ -109,7 +109,7 @@ export function HeroSection() {
                 </AnimatePresence>
               </button>
 
-              <nav aria-label="Social links" className="flex items-center gap-2 pl-1">
+              <nav aria-label="Social links" className="flex items-center gap-2 sm:pl-1">
                 <a
                   href={PROFILE.github}
                   target="_blank"
@@ -138,7 +138,7 @@ export function HeroSection() {
 
           {/* Interactive 3D Perspective Portrait Frame */}
           <div className="lg:col-span-4">
-            <div className="hero-float mx-auto max-w-[260px] lg:ml-auto">
+            <div className="hero-float mx-auto max-w-[210px] sm:max-w-[260px] lg:ml-auto lg:mr-0">
               <TiltFrame maxTilt={9}>
                 <div className="relative aspect-square overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl">
                   <Image
@@ -158,11 +158,11 @@ export function HeroSection() {
         </div>
 
         {/* Minimalist 4-Metric Architectural Strip */}
-        <dl className="mt-14 grid grid-cols-2 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] pt-8 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-          {HERO_METRICS.map((metric, idx) => (
+        <dl className="mt-12 grid grid-cols-2 gap-x-4 gap-y-6 border-t border-[var(--border-subtle)] pt-8 sm:mt-14 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-[var(--border-subtle)]">
+          {HERO_METRICS.map((metric) => (
             <div
               key={metric.id}
-              className={idx > 0 ? "pt-4 sm:pt-0 sm:pl-6" : "pb-4 sm:pb-0 sm:pr-6"}
+              className="sm:px-6 sm:first:pl-0 sm:last:pr-0"
             >
               <dt className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
                 {metric.label}

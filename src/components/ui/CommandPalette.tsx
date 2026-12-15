@@ -353,7 +353,7 @@ export function CommandPalette({
           </div>
         ) : null}
 
-        <div className="max-h-[min(56vh,26rem)] overflow-y-auto p-2">
+        <div className="max-h-[min(56dvh,26rem)] overflow-y-auto p-2">
           {filtered.length === 0 ? (
             <p className="px-4 py-8 text-center text-sm text-[var(--text-muted)]">
               No matches for &ldquo;{query}&rdquo;.
@@ -415,7 +415,7 @@ export function CommandPalette({
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 px-4 py-2 font-mono text-[11px] text-[var(--text-muted)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 px-4 py-2 font-mono text-[11px] text-[var(--text-muted)]">
           <span>↑↓ navigate · ↵ select</span>
           <span>ESC close</span>
         </div>

@@ -65,9 +65,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       className="w-full max-w-3xl rounded-2xl p-0 shadow-2xl"
     >
       {project ? (
-        <div className="flex max-h-[85dvh] flex-col">
+        <div className="flex max-h-[88dvh] flex-col sm:max-h-[85dvh]">
           {/* Header */}
-          <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] px-6 py-5">
+          <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] px-4 py-4 sm:px-6 sm:py-5">
             <div>
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--accent-primary)]">
                 <span>{project.categoryLabel}</span>
@@ -97,7 +97,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
 
           {/* Scrollable Body */}
-          <div className="space-y-6 overflow-y-auto px-6 py-6">
+          <div className="space-y-5 overflow-y-auto px-4 py-5 sm:space-y-6 sm:px-6 sm:py-6">
             {/* Impact Callout */}
             <div className="rounded-xl border border-[var(--accent-secondary)]/30 bg-[var(--accent-secondary)]/8 p-4">
               <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-secondary)]">
@@ -133,7 +133,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             {/* Interactive System Pipeline */}
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 p-4">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--text-primary)]">
                   <Cpu className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
                   <span>Interactive Architecture Flow</span>
@@ -147,7 +147,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.architectureSummary}
               </p>
 
-              <div className="mt-4 grid gap-2 sm:grid-cols-4">
+              <div className="mt-4 grid grid-cols-1 gap-2 min-[440px]:grid-cols-2 md:grid-cols-4">
                 {project.pipeline.map((node, index) => {
                   const active = activeNode?.id === node.id;
                   return (
@@ -232,7 +232,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
 
           {/* Footer */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 px-6 py-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 px-4 py-3.5 sm:px-6 sm:py-4">
             <div className="flex flex-wrap items-center gap-2.5">
               {project.liveUrl ? (
                 <a

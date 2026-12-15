@@ -39,7 +39,7 @@ export function MindsetSection() {
               {bio}
             </p>
 
-            <div className="mt-6 max-w-[240px]">
+            <div className="mt-6 mx-auto max-w-[240px] sm:mx-0">
               <TiltFrame maxTilt={7}>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
                   <Image

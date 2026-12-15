@@ -365,6 +365,8 @@ export const PROJECTS: ProjectItem[] = [
       "AWS (EC2, ECS, ECR, ALB, VPC, S3, CloudFront, Lambda, RDS, IAM, Route 53)",
     ],
     githubUrl: "https://github.com/ashish44khanal",
+    liveUrl: "https://www.eyaatri.com",
+    liveLabel: "Live Site",
   },
   {
     id: "gaadinepal",
@@ -424,6 +426,8 @@ export const PROJECTS: ProjectItem[] = [
       "Agile/Scrum",
     ],
     githubUrl: "https://github.com/ashish44khanal",
+    liveUrl: "https://gaadinepal.com",
+    liveLabel: "Live Site",
   },
   {
     id: "time-magazine",
@@ -477,6 +481,8 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ["Next.js 14", "GraphQL", "Apollo Client", "WordPress VIP", "Parse.ly"],
     skillRefs: ["TypeScript", "Next.js", "React.js", "GraphQL"],
     githubUrl: "https://github.com/ashish44khanal",
+    liveUrl: "https://time.com",
+    liveLabel: "Live Site",
   },
   {
     id: "sellish",
@@ -539,6 +545,8 @@ export const PROJECTS: ProjectItem[] = [
       "AWS (EC2, ECS, ECR, ALB, VPC, S3, CloudFront, Lambda, RDS, IAM, Route 53)",
     ],
     githubUrl: "https://github.com/ashish44khanal",
+    liveUrl: "https://sellish.ai",
+    liveLabel: "Live Site",
   },
   {
     id: "ai-studio",

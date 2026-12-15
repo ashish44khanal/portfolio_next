@@ -215,7 +215,7 @@ body {
 dialog:modal {
   overscroll-behavior: contain;
   margin: auto;
-  max-width: min(92vw, 48rem);
+  max-width: min(calc(100vw - 1.5rem), 48rem);
   max-height: min(88dvh, 50rem);
   border: 1px solid var(--border-strong);
   background-color: var(--bg-surface);

@@ -33,9 +33,9 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <a
           href="#top"
-          className="flex items-center gap-3 rounded-full py-0.5 pr-2 transition-opacity hover:opacity-85"
+          className="flex min-w-0 items-center gap-3 rounded-full py-0.5 pr-2 transition-opacity hover:opacity-85"
         >
-          <div className="relative h-8 w-8 overflow-hidden rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface-2)]">
+          <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface-2)]">
             <Image
               src="/pp.png"
               alt={PROFILE.name}
@@ -45,11 +45,11 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
               className="h-full w-full object-cover"
             />
           </div>
-          <div className="flex flex-col">
-            <span className="font-display text-sm font-semibold tracking-tight text-[var(--text-primary)]">
+          <div className="flex min-w-0 flex-col">
+            <span className="truncate font-display text-sm font-semibold tracking-tight text-[var(--text-primary)]">
               {PROFILE.name}
             </span>
-            <span className="font-mono text-[11px] text-[var(--text-muted)]">
+            <span className="truncate font-mono text-[11px] text-[var(--text-muted)]">
               {PROFILE.currentRole}
             </span>
           </div>
@@ -104,7 +104,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
       <div
         id="mobile-nav-panel"
         hidden={!mobileOpen}
-        className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-4 md:hidden"
+        className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-4 md:hidden"
       >
         <nav aria-label="Mobile">
           <ul className="flex flex-col gap-1">
@@ -121,7 +121,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
             ))}
           </ul>
         </nav>
-        <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-4">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
           <ThemeToggle />
           <a
             href={PROFILE.cvPath}

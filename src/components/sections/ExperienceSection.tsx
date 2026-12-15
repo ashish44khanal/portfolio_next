@@ -164,14 +164,14 @@ export function ExperienceSection() {
                         key={item.text}
                         className="flex flex-wrap items-baseline justify-between gap-2 text-sm text-[var(--text-secondary)]"
                       >
-                        <span className="flex items-baseline gap-2.5">
-                          <span aria-hidden="true" className="text-[var(--accent-primary)]">
+                        <span className="flex min-w-0 flex-1 basis-64 items-baseline gap-2.5">
+                          <span aria-hidden="true" className="shrink-0 text-[var(--accent-primary)]">
                             —
                           </span>
                           <span>{item.text}</span>
                         </span>
                         {item.metric ? (
-                          <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-primary)]">
+                          <span className="ml-5 shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-primary)] sm:ml-0">
                             {item.metric}
                           </span>
                         ) : null}
@@ -193,7 +193,7 @@ export function ExperienceSection() {
                             key={item.text}
                             className="flex items-baseline gap-2.5 text-sm text-[var(--text-secondary)]"
                           >
-                            <span aria-hidden="true" className="text-[var(--accent-primary)]">
+                            <span aria-hidden="true" className="shrink-0 text-[var(--accent-primary)]">
                               —
                             </span>
                             <span>{item.text}</span>
@@ -204,7 +204,7 @@ export function ExperienceSection() {
                   </AnimatePresence>
 
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                    <div className="font-mono text-[11px] text-[var(--text-muted)]">
+                    <div className="min-w-0 max-w-full font-mono text-[11px] leading-relaxed text-[var(--text-muted)]">
                       {exp.stack.join(" · ")}
                     </div>
 

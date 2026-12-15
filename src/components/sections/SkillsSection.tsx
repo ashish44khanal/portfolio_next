@@ -99,14 +99,14 @@ export function SkillsSection() {
                   const isHighlighted = !hasFilter || highlightedSet.has(skill.name);
                   const isFocused = activeSkillInfo?.name === skill.name;
                   return (
-                    <li key={skill.name}>
+                    <li key={skill.name} className="min-w-0 max-w-full">
                       <button
                         type="button"
                         onClick={() => setActiveSkillInfo(skill)}
                         onMouseEnter={() => setActiveSkillInfo(skill)}
                         onFocus={() => setActiveSkillInfo(skill)}
                         className={cn(
-                          "min-h-8 rounded-md border px-2.5 py-1 font-mono text-xs transition-colors duration-200",
+                          "min-h-8 max-w-full whitespace-normal break-words rounded-md border px-2.5 py-1.5 text-left font-mono text-xs transition-colors duration-200",
                           isFocused
                             ? "border-[var(--accent-primary)] bg-[var(--accent-primary)]/14 text-[var(--text-primary)]"
                             : hasFilter && isHighlighted
@@ -159,7 +159,7 @@ export function SkillsSection() {
         </div>
 
         {/* Minimalist Education & Languages Footer Row */}
-        <div className="mt-10 grid gap-6 border-t border-[var(--border-subtle)] pt-8 sm:grid-cols-3">
+        <div className="mt-10 grid gap-6 border-t border-[var(--border-subtle)] pt-8 sm:grid-cols-2 md:grid-cols-3">
           {PROFILE.education.map((edu) => (
             <div key={edu.degree}>
               <div className="font-mono text-[11px] text-[var(--text-muted)]">

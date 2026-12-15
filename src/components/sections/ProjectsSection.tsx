@@ -46,7 +46,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           <div
             role="group"
             aria-label="Filter projects by domain"
-            className="inline-flex flex-wrap gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1"
+            className="inline-flex max-w-full flex-wrap gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 sm:rounded-full"
           >
             {CATEGORIES.map((cat) => {
               const active = activeCategory === cat.id;
@@ -94,7 +94,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 }}
                 className={cn("flex", spanFull && "md:col-span-2")}
               >
-                <SpotlightCard tilt className="flex w-full flex-col justify-between p-6">
+                <SpotlightCard tilt className="flex w-full flex-col justify-between p-5 sm:p-6">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-xs text-[var(--text-muted)]">
@@ -118,16 +118,17 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   </div>
 
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
-                    <span className="truncate font-mono text-[11px] text-[var(--text-muted)]">
+                    <span className="min-w-0 max-w-full flex-1 basis-40 truncate font-mono text-[11px] text-[var(--text-muted)]">
                       {project.technologies.slice(0, 4).join(" · ")}
                     </span>
 
-                    <div className="flex shrink-0 items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                       {project.githubLabel ? (
                         <a
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`${project.githubLabel}: ${project.title}`}
                           className="inline-flex min-h-10 items-center gap-1 font-mono text-xs text-[var(--accent-primary)] transition-opacity hover:opacity-80"
                         >
                           <span>{project.githubLabel}</span>
@@ -140,9 +141,10 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`${project.liveLabel ?? "Live Site"}: ${project.title}`}
                           className="inline-flex min-h-10 items-center gap-1 font-mono text-xs text-[var(--accent-primary)] transition-opacity hover:opacity-80"
                         >
-                          <span>{project.liveLabel ?? "Details"}</span>
+                          <span>{project.liveLabel ?? "Live Site"}</span>
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </a>
                       ) : null}
@@ -150,6 +152,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                       <button
                         type="button"
                         onClick={() => onSelectProject(project)}
+                        aria-label={`Case Study: ${project.title}`}
                         className="inline-flex min-h-10 items-center gap-1 font-mono text-xs font-medium text-[var(--text-primary)] transition-colors hover:text-[var(--accent-primary)]"
                       >
                         <span>Case Study</span>
