@@ -29,7 +29,18 @@ export function AmbientOrbitWrapper() {
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || !containerRef.current) return;
+    const nav = navigator as Navigator & {
+      connection?: { saveData?: boolean };
+      deviceMemory?: number;
+    };
+    if (
+      reduced ||
+      nav.connection?.saveData ||
+      (nav.deviceMemory && nav.deviceMemory < 2) ||
+      !containerRef.current
+    ) {
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -45,7 +56,7 @@ export function AmbientOrbitWrapper() {
           }
         }
       },
-      { rootMargin: "160px", threshold: 0.05 }
+      { rootMargin: "140px", threshold: 0.05 }
     );
 
     observer.observe(containerRef.current);

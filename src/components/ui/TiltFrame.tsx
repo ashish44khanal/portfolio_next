@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useMotionTemplate, useMotionValue, useSpring } from "motion/react";
+import { m, useMotionTemplate, useMotionValue, useSpring } from "motion/react";
 import { cn } from "@/lib/utils";
 
 interface TiltFrameProps {
@@ -55,7 +55,7 @@ export function TiltFrame({
 
   return (
     <div style={{ perspective: "1000px" }}>
-      <motion.div
+      <m.div
         ref={ref}
         onPointerMove={onPointerMove}
         onPointerLeave={onPointerLeave}
@@ -72,13 +72,13 @@ export function TiltFrame({
       >
         {children}
         {canTilt ? (
-          <motion.div
+          <m.div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
             style={{ background: sheenBg }}
           />
         ) : null}
-      </motion.div>
+      </m.div>
     </div>
   );
 }

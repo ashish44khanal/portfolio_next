@@ -11,20 +11,20 @@ export function Footer() {
           {PROFILE.name} · {PROFILE.location} · © {year}
         </p>
 
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-5 font-mono text-xs text-[var(--text-secondary)]">
-          <a href="#experience" className="hover:text-[var(--text-primary)]">
+        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-[var(--text-secondary)]">
+          <a href="#experience" className="inline-flex min-h-10 items-center hover:text-[var(--text-primary)]">
             Experience
           </a>
-          <a href="#projects" className="hover:text-[var(--text-primary)]">
+          <a href="#projects" className="inline-flex min-h-10 items-center hover:text-[var(--text-primary)]">
             Work
           </a>
-          <a href="#craft" className="hover:text-[var(--text-primary)]">
+          <a href="#craft" className="inline-flex min-h-10 items-center hover:text-[var(--text-primary)]">
             Craft
           </a>
-          <a href="#mindset" className="hover:text-[var(--text-primary)]">
+          <a href="#mindset" className="inline-flex min-h-10 items-center hover:text-[var(--text-primary)]">
             Mindset
           </a>
-          <a href="#contact" className="hover:text-[var(--text-primary)]">
+          <a href="#contact" className="inline-flex min-h-10 items-center hover:text-[var(--text-primary)]">
             Contact
           </a>
         </nav>

@@ -41,6 +41,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
               alt={PROFILE.name}
               width={32}
               height={32}
+              sizes="32px"
               className="h-full w-full object-cover"
             />
           </div>
@@ -60,7 +61,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="inline-flex min-h-9 items-center rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+                  className="inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
                 >
                   {item.label}
                 </a>

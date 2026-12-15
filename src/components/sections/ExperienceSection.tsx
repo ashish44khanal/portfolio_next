@@ -1,13 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
 import { EXPERIENCES } from "@/lib/data";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function ExperienceSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -16,32 +12,57 @@ export function ExperienceSection() {
   const [showAllMap, setShowAllMap] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
-    const mm = gsap.matchMedia();
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
 
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
+
+    const setupScrollRail = async () => {
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
+      if (cancelled || !railRef.current || !sectionRef.current) return;
+
+      gsap.registerPlugin(ScrollTrigger);
       const ctx = gsap.context(() => {
-        if (railRef.current) {
-          gsap.fromTo(
-            railRef.current,
-            { scaleY: 0 },
-            {
-              scaleY: 1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: "top 75%",
-                end: "bottom 80%",
-                scrub: 0.4,
-              },
-            }
-          );
-        }
+        gsap.fromTo(
+          railRef.current,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 75%",
+              end: "bottom 80%",
+              scrub: 0.4,
+            },
+          }
+        );
       }, sectionRef);
 
-      return () => ctx.revert();
-    });
+      revertCtx = () => ctx.revert();
+    };
 
-    return () => mm.revert();
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          observer.disconnect();
+          void setupScrollRail();
+        }
+      },
+      { rootMargin: "240px" }
+    );
+
+    if (sectionRef.current) observer.observe(sectionRef.current);
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+      revertCtx?.();
+    };
   }, []);
 
   return (
@@ -83,12 +104,12 @@ export function ExperienceSection() {
               const extraItems = exp.highlights.filter((h) => !h.featured);
 
               return (
-                <motion.article
+                <m.article
                   key={exp.id}
                   initial={prefersReduced ? false : { opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.48, delay: idx * 0.06, ease: "easeOut" }}
+                  transition={{ duration: 0.45, delay: idx * 0.05, ease: "easeOut" }}
                   className={`relative ${idx === 0 ? "pb-8" : "py-8"} ${idx === EXPERIENCES.length - 1 ? "pb-0" : ""}`}
                 >
                   <span
@@ -111,7 +132,7 @@ export function ExperienceSection() {
                             href={exp.companyUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 hover:text-[var(--accent-primary)]"
+                            className="inline-flex min-h-9 items-center gap-1 hover:text-[var(--accent-primary)]"
                           >
                             <span>{exp.company}</span>
                             <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -160,7 +181,7 @@ export function ExperienceSection() {
 
                   <AnimatePresence initial={false}>
                     {showAll && extraItems.length > 0 ? (
-                      <motion.ul
+                      <m.ul
                         initial={prefersReduced ? false : { opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
@@ -178,7 +199,7 @@ export function ExperienceSection() {
                             <span>{item.text}</span>
                           </li>
                         ))}
-                      </motion.ul>
+                      </m.ul>
                     ) : null}
                   </AnimatePresence>
 
@@ -194,7 +215,7 @@ export function ExperienceSection() {
                           setShowAllMap((prev) => ({ ...prev, [exp.id]: !showAll }))
                         }
                         aria-expanded={showAll}
-                        className="inline-flex min-h-8 items-center gap-1 font-mono text-xs text-[var(--accent-primary)] hover:underline"
+                        className="inline-flex min-h-10 items-center gap-1 font-mono text-xs text-[var(--accent-primary)] hover:underline"
                       >
                         <span>
                           {showAll ? "Show less" : `+${extraItems.length} more details`}
@@ -207,7 +228,7 @@ export function ExperienceSection() {
                       </button>
                     ) : null}
                   </div>
-                </motion.article>
+                </m.article>
               );
             })}
           </div>

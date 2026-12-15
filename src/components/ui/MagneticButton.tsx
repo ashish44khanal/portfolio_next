@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import { motion, useMotionValue, useSpring } from "motion/react";
+import { m, useMotionValue, useSpring } from "motion/react";
 import { cn } from "@/lib/utils";
 
 interface MagneticButtonProps {
@@ -67,7 +67,7 @@ export function MagneticButton({
   );
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
@@ -99,6 +99,6 @@ export function MagneticButton({
           {children}
         </button>
       )}
-    </motion.div>
+    </m.div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { PROFILE, SKILL_CATEGORIES, STACK_FILTERS } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -37,7 +37,7 @@ export function SkillsSection() {
           <div
             role="group"
             aria-label="Filter stack by project or role"
-            className="flex flex-wrap gap-1.5"
+            className="flex flex-wrap gap-2"
           >
             {STACK_FILTERS.map((filter) => {
               const active = filter.id === selectedFilter;
@@ -48,14 +48,14 @@ export function SkillsSection() {
                   aria-pressed={active}
                   onClick={() => setSelectedFilter(filter.id)}
                   className={cn(
-                    "relative min-h-8 rounded-full px-3 py-1 font-mono text-[11px] transition-colors",
+                    "relative min-h-9 rounded-full px-3.5 py-1 font-mono text-[11px] transition-colors",
                     active
-                      ? "text-[var(--accent-primary)] font-semibold"
-                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                      ? "font-semibold text-[var(--accent-primary)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   )}
                 >
                   {active ? (
-                    <motion.span
+                    <m.span
                       layoutId="craft-filter-pill"
                       transition={{ type: "spring", stiffness: 360, damping: 30 }}
                       aria-hidden="true"
@@ -77,7 +77,7 @@ export function SkillsSection() {
         {/* Minimalist 2x2 Typographic Capability Grid */}
         <div className="mt-10 grid gap-8 md:grid-cols-2">
           {SKILL_CATEGORIES.map((category, idx) => (
-            <motion.div
+            <m.div
               key={category.id}
               initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -94,7 +94,7 @@ export function SkillsSection() {
                 </span>
               </div>
 
-              <ul className="mt-3.5 flex flex-wrap gap-x-2 gap-y-2">
+              <ul className="mt-3.5 flex flex-wrap gap-2">
                 {category.items.map((skill) => {
                   const isHighlighted = !hasFilter || highlightedSet.has(skill.name);
                   const isFocused = activeSkillInfo?.name === skill.name;
@@ -106,14 +106,14 @@ export function SkillsSection() {
                         onMouseEnter={() => setActiveSkillInfo(skill)}
                         onFocus={() => setActiveSkillInfo(skill)}
                         className={cn(
-                          "rounded-md border px-2.5 py-1 font-mono text-xs transition-all duration-200",
+                          "min-h-8 rounded-md border px-2.5 py-1 font-mono text-xs transition-colors duration-200",
                           isFocused
-                            ? "scale-[1.02] border-[var(--accent-primary)] bg-[var(--accent-primary)]/12 text-[var(--text-primary)]"
+                            ? "border-[var(--accent-primary)] bg-[var(--accent-primary)]/14 text-[var(--text-primary)]"
                             : hasFilter && isHighlighted
-                              ? "border-[var(--accent-primary)]/50 bg-[var(--bg-surface)] text-[var(--text-primary)]"
+                              ? "border-[var(--accent-primary)]/60 bg-[var(--bg-surface)] text-[var(--text-primary)]"
                               : isHighlighted
                                 ? "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-                                : "border-transparent bg-transparent text-[var(--text-muted)] opacity-35"
+                                : "border-[var(--border-subtle)]/40 bg-transparent text-[var(--text-muted)]"
                         )}
                       >
                         {skill.name}
@@ -122,7 +122,7 @@ export function SkillsSection() {
                   );
                 })}
               </ul>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
@@ -133,7 +133,7 @@ export function SkillsSection() {
         >
           <AnimatePresence mode="wait" initial={false}>
             {activeSkillInfo ? (
-              <motion.span
+              <m.span
                 key={activeSkillInfo.name}
                 initial={{ opacity: 0, y: 3 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -144,16 +144,16 @@ export function SkillsSection() {
                 <span className="text-[var(--accent-primary)]">{activeSkillInfo.name}</span>
                 <span aria-hidden="true"> — </span>
                 <span className="text-[var(--text-secondary)]">{activeSkillInfo.context}</span>
-              </motion.span>
+              </m.span>
             ) : (
-              <motion.span
+              <m.span
                 key="default"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.16 }}
               >
                 Select any capability tag to see where it is applied.
-              </motion.span>
+              </m.span>
             )}
           </AnimatePresence>
         </div>

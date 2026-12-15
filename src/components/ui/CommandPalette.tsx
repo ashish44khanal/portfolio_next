@@ -304,15 +304,18 @@ export function CommandPalette({
     <dialog
       ref={dialogRef}
       {...({ closedby: "any" } as Record<string, string>)}
-      aria-labelledby="cmd-palette-title"
+      aria-labelledby={open ? "cmd-palette-title" : undefined}
+      aria-label={open ? undefined : "Quick Navigation Command Palette"}
       onKeyDown={handleKeyDown}
       className="w-full max-w-xl rounded-2xl p-0 shadow-2xl"
     >
-      <h1 id="cmd-palette-title" className="visually-hidden">
-        Quick Navigation Command Palette
-      </h1>
+      {open ? (
+        <>
+          <h1 id="cmd-palette-title" className="visually-hidden">
+            Quick Navigation Command Palette
+          </h1>
 
-      <div className="flex flex-col overflow-hidden">
+          <div className="flex flex-col overflow-hidden">
         <div className="flex items-center gap-3 border-b border-[var(--border-subtle)] px-4 py-3.5">
           <Search className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
           <label htmlFor="cmd-search-input" className="visually-hidden">
@@ -417,6 +420,8 @@ export function CommandPalette({
           <span>ESC close</span>
         </div>
       </div>
+        </>
+      ) : null}
     </dialog>
   );
 }

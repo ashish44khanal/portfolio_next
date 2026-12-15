@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Check, Copy, FileDown, Mail, Phone } from "lucide-react";
 import { PROFILE } from "@/lib/data";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -33,7 +33,7 @@ export function ContactSection() {
           {liveStatus}
         </div>
 
-        <motion.div
+        <m.div
           initial={prefersReduced ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
@@ -86,7 +86,7 @@ export function ContactSection() {
               </div>
               <AnimatePresence mode="wait" initial={false}>
                 {copiedField === "email" ? (
-                  <motion.span
+                  <m.span
                     key="copied"
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -95,9 +95,9 @@ export function ContactSection() {
                   >
                     <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Copied</span>
-                  </motion.span>
+                  </m.span>
                 ) : (
-                  <motion.span
+                  <m.span
                     key="copy"
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -106,7 +106,7 @@ export function ContactSection() {
                   >
                     <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Copy</span>
-                  </motion.span>
+                  </m.span>
                 )}
               </AnimatePresence>
             </button>
@@ -124,7 +124,7 @@ export function ContactSection() {
               </div>
               <AnimatePresence mode="wait" initial={false}>
                 {copiedField === "phone" ? (
-                  <motion.span
+                  <m.span
                     key="copied"
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -133,9 +133,9 @@ export function ContactSection() {
                   >
                     <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Copied</span>
-                  </motion.span>
+                  </m.span>
                 ) : (
-                  <motion.span
+                  <m.span
                     key="copy"
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -144,7 +144,7 @@ export function ContactSection() {
                   >
                     <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Copy</span>
-                  </motion.span>
+                  </m.span>
                 )}
               </AnimatePresence>
             </button>
@@ -170,7 +170,7 @@ export function ContactSection() {
               </a>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

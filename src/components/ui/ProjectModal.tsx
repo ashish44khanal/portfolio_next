@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { X, ArrowUpRight, CheckCircle2, GitBranch, Cpu } from "lucide-react";
 import { ProjectItem } from "@/lib/data";
 import { attachDialogLightDismiss, cn } from "@/lib/utils";
@@ -60,7 +60,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     <dialog
       ref={dialogRef}
       {...({ closedby: "any" } as Record<string, string>)}
-      aria-labelledby="project-modal-title"
+      aria-labelledby={project ? "project-modal-title" : undefined}
+      aria-label={project ? undefined : "Case study details"}
       className="w-full max-w-3xl rounded-2xl p-0 shadow-2xl"
     >
       {project ? (
@@ -163,7 +164,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       )}
                     >
                       {active ? (
-                        <motion.span
+                        <m.span
                           layoutId="pipeline-active-outline"
                           transition={{ type: "spring", stiffness: 360, damping: 30 }}
                           aria-hidden="true"

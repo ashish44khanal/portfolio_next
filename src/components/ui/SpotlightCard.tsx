@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useCallback, useEffect, useState } from "react";
-import { motion, useMotionValue, useSpring } from "motion/react";
+import { m, useMotionValue, useSpring } from "motion/react";
 import { cn } from "@/lib/utils";
 
 interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -70,7 +70,7 @@ export function SpotlightCard({
 
   return (
     <div style={canTilt ? { perspective: "1100px" } : undefined} className="h-full w-full">
-      <motion.div
+      <m.div
         ref={ref}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
@@ -105,7 +105,7 @@ export function SpotlightCard({
           }}
         />
         <div className="relative z-10 h-full">{children}</div>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

@@ -230,11 +230,24 @@ dialog::backdrop {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .hero-float {
+    animation: hero-float 6s ease-in-out 1.2s infinite;
+  }
   dialog[open] {
     animation: dialog-enter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
   dialog[open]::backdrop {
     animation: backdrop-enter 0.2s ease-out;
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
   }
 }
 

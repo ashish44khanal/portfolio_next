@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { Compass, HeartHandshake, Sparkles, Trophy } from "lucide-react";
 import { PROFILE } from "@/lib/data";
 import { TiltFrame } from "@/components/ui/TiltFrame";
@@ -22,7 +22,7 @@ export function MindsetSection() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="grid items-start gap-10 lg:grid-cols-12">
           {/* Left: Personality & Illustrated Portrait */}
-          <motion.div
+          <m.div
             initial={prefersReduced ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
@@ -43,23 +43,24 @@ export function MindsetSection() {
               <TiltFrame maxTilt={7}>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
                   <Image
-                    src="/ASK.png"
+                    src="/ask-mindset.webp"
                     alt="Illustrated sports portrait of Aashish Khanal"
                     width={320}
                     height={240}
-                    className="h-full w-full object-cover object-[50%_22%]"
+                    sizes="240px"
+                    className="h-full w-full object-cover"
                   />
                 </div>
               </TiltFrame>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Right: Minimalist 2x2 Human Principles Grid */}
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
             {traits.map((trait, idx) => {
               const Icon = TRAIT_ICONS[idx % TRAIT_ICONS.length];
               return (
-                <motion.div
+                <m.div
                   key={trait.title}
                   initial={prefersReduced ? false : { opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -80,7 +81,7 @@ export function MindsetSection() {
                       {trait.description}
                     </p>
                   </SpotlightCard>
-                </motion.div>
+                </m.div>
               );
             })}
           </div>

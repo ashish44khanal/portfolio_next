@@ -29,26 +29,49 @@ export function HeroCanvasWrapper() {
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
+    const nav = navigator as Navigator & {
+      connection?: { saveData?: boolean };
+      deviceMemory?: number;
+    };
+    if (reduced || nav.connection?.saveData || (nav.deviceMemory && nav.deviceMemory < 2)) {
+      return;
+    }
 
-    const checkAndMount = () => {
+    let mounted = false;
+    const mountWebGL = () => {
+      if (mounted) return;
+      mounted = true;
       try {
         const canvas = document.createElement("canvas");
-        const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
-        if (gl) {
+        if (canvas.getContext("webgl2") || canvas.getContext("webgl")) {
           setShouldRenderWebGL(true);
         }
       } catch {
-        // Silent fallback
+        // Silent CSS fallback
       }
+      cleanup();
     };
 
-    if ("requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(checkAndMount, { timeout: 450 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const timer = setTimeout(checkAndMount, 150);
-    return () => clearTimeout(timer);
+    const events = ["pointermove", "pointerdown", "scroll", "touchstart", "keydown"] as const;
+    const cleanup = () => {
+      events.forEach((ev) => window.removeEventListener(ev, mountWebGL));
+      clearTimeout(fallbackTimer);
+    };
+
+    events.forEach((ev) =>
+      window.addEventListener(ev, mountWebGL, { once: true, passive: true })
+    );
+
+    // Mount smoothly after TTI quiet window if user hasn't interacted yet
+    const fallbackTimer = setTimeout(() => {
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(mountWebGL, { timeout: 1000 });
+      } else {
+        mountWebGL();
+      }
+    }, 5500);
+
+    return cleanup;
   }, []);
 
   useEffect(() => {
@@ -67,9 +90,17 @@ export function HeroCanvasWrapper() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
+      {/* Zero-JS immediate ambient depth */}
+      <div
+        className="absolute -top-24 right-[8%] h-96 w-96 rounded-full opacity-25 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(56,189,248,0.22) 0%, rgba(52,211,153,0.06) 55%, transparent 75%)",
+        }}
+      />
       {shouldRenderWebGL ? (
         <CanvasErrorBoundary>
-          <div className="absolute inset-0 opacity-70">
+          <div className="absolute inset-0 opacity-75">
             <NeuralMeshCanvas active={inView} />
           </div>
         </CanvasErrorBoundary>
