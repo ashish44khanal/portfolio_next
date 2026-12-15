@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import { EXPERIENCES, PROFILE, SKILL_CATEGORIES } from "@/lib/data";
+import { EXPERIENCES, getSiteUrl, PROFILE, SKILL_CATEGORIES } from "@/lib/data";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -24,18 +24,20 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  metadataBase: new URL(PROFILE.siteUrl),
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${PROFILE.name} — ${PROFILE.title}`,
     template: `%s | ${PROFILE.name}`,
   },
   description:
-    "Portfolio of Aashish Khanal, Lead & Full Stack Software Engineer in Kathmandu, Nepal with 5+ years delivering TypeScript, Next.js, Go, NestJS, FastAPI, RAG/LLM pipelines, and cost-efficient AWS microservices.",
+    "Portfolio of Aashish Khanal, Sr. & Full Stack Software Engineer in Kathmandu, Nepal with 5+ years delivering TypeScript, Next.js, Go, NestJS, FastAPI, RAG/LLM pipelines, and AWS microservices.",
   keywords: [
     "Aashish Khanal",
     "Full Stack Software Engineer",
-    "Lead Software Engineer",
+    "Sr. Software Engineer",
     "Next.js",
     "TypeScript",
     "Go",
@@ -47,7 +49,7 @@ export const metadata: Metadata = {
     "Microservices",
     "Kathmandu",
   ],
-  authors: [{ name: PROFILE.name, url: PROFILE.siteUrl }],
+  authors: [{ name: PROFILE.name }],
   creator: PROFILE.name,
   alternates: {
     canonical: "/",
@@ -55,8 +57,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: PROFILE.siteUrl,
-    siteName: PROFILE.brand,
+    url: "/",
+    siteName: PROFILE.name,
     title: `${PROFILE.name} — ${PROFILE.title}`,
     description:
       "5+ years building production travel ticketing platforms, enterprise AI Studio interfaces, LLM extraction pipelines, and AWS microservices.",
@@ -92,14 +94,14 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": `${PROFILE.siteUrl}/#person`,
+      "@id": `${siteUrl}/#person`,
       name: PROFILE.name,
-      jobTitle: PROFILE.title,
+      jobTitle: PROFILE.currentRole,
       description: PROFILE.summary,
-      url: PROFILE.siteUrl,
+      url: siteUrl,
       email: `mailto:${PROFILE.email}`,
       telephone: PROFILE.phone,
-      image: `${PROFILE.siteUrl}/profile.jpg`,
+      image: `${siteUrl}/profile.jpg`,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Kathmandu",
@@ -119,20 +121,20 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": `${PROFILE.siteUrl}/#website`,
-      url: PROFILE.siteUrl,
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
       name: `${PROFILE.name} — Portfolio`,
       description: metadata.description,
-      publisher: { "@id": `${PROFILE.siteUrl}/#person` },
+      publisher: { "@id": `${siteUrl}/#person` },
     },
     {
       "@type": "ProfilePage",
-      "@id": `${PROFILE.siteUrl}/#profilepage`,
-      url: PROFILE.siteUrl,
+      "@id": `${siteUrl}/#profilepage`,
+      url: siteUrl,
       name: `${PROFILE.name} — ${PROFILE.title}`,
-      isPartOf: { "@id": `${PROFILE.siteUrl}/#website` },
-      about: { "@id": `${PROFILE.siteUrl}/#person` },
-      mainEntity: { "@id": `${PROFILE.siteUrl}/#person` },
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      about: { "@id": `${siteUrl}/#person` },
+      mainEntity: { "@id": `${siteUrl}/#person` },
     },
   ],
 };

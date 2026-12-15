@@ -21,7 +21,7 @@ export default function OpenGraphImage() {
           padding: "64px 72px",
           backgroundColor: "#07080a",
           backgroundImage:
-            "radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.22), transparent 46%), radial-gradient(circle at 14% 86%, rgba(52, 211, 153, 0.14), transparent 42%)",
+            "radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.16), transparent 46%)",
           color: "#f4f5f7",
           fontFamily: "sans-serif",
         }}
@@ -34,20 +34,8 @@ export default function OpenGraphImage() {
             width: "100%",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "12px",
-              padding: "8px 18px",
-              borderRadius: "999px",
-              border: "1px solid rgba(255,255,255,0.16)",
-              backgroundColor: "rgba(14,16,21,0.9)",
-              fontSize: "20px",
-              color: "#38bdf8",
-            }}
-          >
-            {PROFILE.brand}
+          <div style={{ display: "flex", fontSize: "22px", color: "#38bdf8", fontWeight: 600 }}>
+            {`${PROFILE.currentRole} · ${PROFILE.currentCompany}`}
           </div>
           <div style={{ display: "flex", fontSize: "20px", color: "#b0b7c6" }}>
             {`${PROFILE.location} · ${PROFILE.yearsExperience}`}
@@ -58,20 +46,9 @@ export default function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              fontSize: "24px",
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: "#34d399",
-            }}
-          >
-            {`${PROFILE.currentRole} @ ${PROFILE.currentCompany}`}
-          </div>
-          <div
-            style={{
-              display: "flex",
-              fontSize: "68px",
+              fontSize: "72px",
               fontWeight: 700,
-              lineHeight: 1.06,
+              lineHeight: 1.05,
               letterSpacing: "-0.03em",
             }}
           >
@@ -86,7 +63,7 @@ export default function OpenGraphImage() {
               maxWidth: "960px",
             }}
           >
-            Full Stack Software Engineer — TypeScript, Next.js, Go, NestJS, FastAPI, RAG &amp; AWS Microservices
+            Full Stack Software Engineer — TypeScript, Next.js, Go, NestJS, FastAPI, RAG &amp; AWS
           </div>
         </div>
 
@@ -102,7 +79,7 @@ export default function OpenGraphImage() {
         >
           <div style={{ display: "flex", gap: "8px" }}>
             <span style={{ color: "#38bdf8", fontWeight: 700 }}>~70%</span>
-            <span style={{ color: "#b0b7c6" }}>UI Dev Savings</span>
+            <span style={{ color: "#b0b7c6" }}>UI Dev Saved</span>
           </div>
           <div style={{ display: "flex", gap: "8px" }}>
             <span style={{ color: "#fbbf24", fontWeight: 700 }}>30%</span>

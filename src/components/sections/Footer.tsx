@@ -5,48 +5,27 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/40 py-8">
-      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-        <div>
-          <p className="font-display text-sm font-semibold text-[var(--text-primary)]">
-            {PROFILE.name}{" "}
-            <span className="font-mono text-xs font-normal text-[var(--text-muted)]">
-              · {PROFILE.title}
-            </span>
-          </p>
-          <p className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">
-            {PROFILE.location} · Built with Next.js, TypeScript, Tailwind CSS &amp; Three.js · © {year}
-          </p>
-        </div>
+    <footer className="border-t border-[var(--border-subtle)] py-8">
+      <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
+        <p className="font-mono text-xs text-[var(--text-muted)]">
+          {PROFILE.name} · {PROFILE.location} · © {year}
+        </p>
 
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-4 font-mono text-xs text-[var(--text-secondary)]">
-          <a href="#top" className="hover:text-[var(--text-primary)]">
-            Top
-          </a>
+        <nav aria-label="Footer" className="flex flex-wrap items-center gap-5 font-mono text-xs text-[var(--text-secondary)]">
           <a href="#experience" className="hover:text-[var(--text-primary)]">
             Experience
           </a>
           <a href="#projects" className="hover:text-[var(--text-primary)]">
-            Projects
+            Work
           </a>
-          <a href="#arsenal" className="hover:text-[var(--text-primary)]">
-            Arsenal
+          <a href="#craft" className="hover:text-[var(--text-primary)]">
+            Craft
           </a>
-          <a
-            href={PROFILE.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-[var(--text-primary)]"
-          >
-            GitHub
+          <a href="#mindset" className="hover:text-[var(--text-primary)]">
+            Mindset
           </a>
-          <a
-            href={PROFILE.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-[var(--text-primary)]"
-          >
-            LinkedIn
+          <a href="#contact" className="hover:text-[var(--text-primary)]">
+            Contact
           </a>
         </nav>
       </div>

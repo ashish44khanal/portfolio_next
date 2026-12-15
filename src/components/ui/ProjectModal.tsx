@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
 import { X, ArrowUpRight, CheckCircle2, GitBranch, Cpu } from "lucide-react";
 import { ProjectItem } from "@/lib/data";
 import { attachDialogLightDismiss, cn } from "@/lib/utils";
@@ -155,21 +156,29 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       onClick={() => setSelectedNodeId(node.id)}
                       aria-pressed={active}
                       className={cn(
-                        "flex flex-col items-start rounded-xl border p-3 text-left transition-all",
+                        "relative flex flex-col items-start rounded-xl border p-3 text-left transition-colors",
                         active
-                          ? "border-[var(--accent-primary)] bg-[var(--bg-surface-2)] ring-1 ring-[var(--accent-primary)]/40"
+                          ? "border-transparent bg-[var(--bg-surface-2)]"
                           : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
                       )}
                     >
+                      {active ? (
+                        <motion.span
+                          layoutId="pipeline-active-outline"
+                          transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 rounded-xl border border-[var(--accent-primary)] ring-1 ring-[var(--accent-primary)]/40"
+                        />
+                      ) : null}
                       <span
                         className={cn(
-                          "rounded px-1.5 py-0.5 font-mono text-[10px] uppercase",
+                          "relative z-10 rounded px-1.5 py-0.5 font-mono text-[10px] uppercase",
                           LAYER_STYLES[node.layer]
                         )}
                       >
                         0{index + 1} · {node.layer}
                       </span>
-                      <span className="mt-2 text-xs font-semibold text-[var(--text-primary)]">
+                      <span className="relative z-10 mt-2 text-xs font-semibold text-[var(--text-primary)]">
                         {node.label}
                       </span>
                     </button>
@@ -223,16 +232,34 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           {/* Footer */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 px-6 py-4">
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface-2)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
-            >
-              <GitBranch className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
-              <span>Explore GitHub Repositories</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {project.liveUrl ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[var(--accent-primary)]/50 bg-[var(--accent-primary)]/10 px-4 py-2 text-xs font-medium text-[var(--accent-primary)] transition-colors hover:bg-[var(--accent-primary)]/20"
+                >
+                  <span>{project.liveLabel ?? "Platform Details"}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              ) : null}
+
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface-2)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
+              >
+                <GitBranch className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+                <span>
+                  {project.githubLabel
+                    ? `View Open-Source ${project.githubLabel}`
+                    : "Explore GitHub Repositories"}
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
 
             <button
               type="button"

@@ -5,14 +5,15 @@ import { MotionConfig } from "motion/react";
 import { ProjectItem } from "@/lib/data";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
-import { CustomCursor } from "@/components/ui/CustomCursor";
 import { Navbar } from "@/components/ui/Navbar";
+import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { ProjectModal } from "@/components/ui/ProjectModal";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
+import { MindsetSection } from "@/components/sections/MindsetSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { Footer } from "@/components/sections/Footer";
 
@@ -37,19 +38,13 @@ export function PortfolioShell() {
       <MotionConfig reducedMotion="user">
         <SmoothScroll>
           <div className="relative min-h-dvh bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-            {/* Ambient Architectural Grid & Subtle Film Grain */}
             <div
               aria-hidden="true"
-              className="editorial-grid pointer-events-none fixed inset-0 z-0 opacity-60"
+              className="editorial-grid pointer-events-none fixed inset-0 z-0 opacity-40"
             />
-            <div
-              aria-hidden="true"
-              className="noise-overlay pointer-events-none fixed inset-0 z-0"
-            />
-
-            <CustomCursor />
 
             <div className="relative z-10 flex min-h-dvh flex-col">
+              <ScrollProgressBar />
               <Navbar onOpenCommandPalette={() => setPaletteOpen(true)} />
 
               <main id="main-content" className="flex-1">
@@ -57,6 +52,7 @@ export function PortfolioShell() {
                 <ExperienceSection />
                 <ProjectsSection onSelectProject={setSelectedProject} />
                 <SkillsSection />
+                <MindsetSection />
                 <ContactSection />
               </main>
 

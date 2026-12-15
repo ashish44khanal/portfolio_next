@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Component, useEffect, useState } from "react";
+import React, { Component, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 
 const NeuralMeshCanvas = dynamic(() => import("./NeuralMeshCanvas"), {
@@ -23,51 +23,54 @@ class CanvasErrorBoundary extends Component<
 }
 
 export function HeroCanvasWrapper() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [shouldRenderWebGL, setShouldRenderWebGL] = useState(false);
+  const [inView, setInView] = useState(true);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
 
-    // Check hardware/WebGL availability gently and mount after idle so FCP/LCP stay unblocked
     const checkAndMount = () => {
       try {
         const canvas = document.createElement("canvas");
-        const gl =
-          canvas.getContext("webgl2") || canvas.getContext("webgl");
+        const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
         if (gl) {
           setShouldRenderWebGL(true);
         }
       } catch {
-        // Fallback silently to CSS architectural grid
+        // Silent fallback
       }
     };
 
     if ("requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(checkAndMount, { timeout: 600 });
+      const id = window.requestIdleCallback(checkAndMount, { timeout: 450 });
       return () => window.cancelIdleCallback(id);
     }
-    const timer = setTimeout(checkAndMount, 180);
+    const timer = setTimeout(checkAndMount, 150);
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
   }, []);
 
   return (
     <div
+      ref={containerRef}
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
-      {/* Always-ready lightweight CSS ambient aura + architectural mesh */}
-      <div
-        className="absolute -top-32 right-[6%] h-[34rem] w-[34rem] rounded-full blur-3xl opacity-35"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(56,189,248,0.18) 0%, rgba(52,211,153,0.06) 50%, transparent 75%)",
-        }}
-      />
       {shouldRenderWebGL ? (
         <CanvasErrorBoundary>
-          <div className="absolute inset-0 opacity-85">
-            <NeuralMeshCanvas />
+          <div className="absolute inset-0 opacity-70">
+            <NeuralMeshCanvas active={inView} />
           </div>
         </CanvasErrorBoundary>
       ) : null}

@@ -98,20 +98,20 @@ export function CommandPalette({
       }
     };
 
-    const items: CommandItem[] = [
+    return [
       {
         id: "sec-hero",
         group: "Sections",
-        title: "Overview & Telemetry",
-        subtitle: "Hero identity, availability & key metrics",
-        keywords: "home top hero metrics overview",
+        title: "Overview",
+        subtitle: "Introduction & key impact metrics",
+        keywords: "home top hero overview",
         icon: Compass,
         run: () => jumpTo("#top"),
       },
       {
         id: "sec-exp",
         group: "Sections",
-        title: "Career Timeline",
+        title: "Experience",
         subtitle: "Metalogic, Fusemachines Nepal, Coding Mountain, VIP Group",
         keywords: "experience work history career metalogic fusemachines",
         icon: Briefcase,
@@ -120,27 +120,36 @@ export function CommandPalette({
       {
         id: "sec-proj",
         group: "Sections",
-        title: "Featured Case Studies",
-        subtitle: "Eyaatri, E-Comm Scraper, Sellish, Time Magazine",
-        keywords: "projects portfolio case studies architecture",
+        title: "Selected Work",
+        subtitle: "Eyaatri, GaadiNepal, Time Magazine, Sellish, AI Studio, Upwork Scraper, E-Comm Scraper",
+        keywords: "projects work case studies architecture eyaatri gaadinepal time magazine sellish ai studio upwork scraper ecomm",
         icon: Layers,
         run: () => jumpTo("#projects"),
       },
       {
-        id: "sec-arsenal",
+        id: "sec-craft",
         group: "Sections",
-        title: "Technical Arsenal & Education",
-        subtitle: "Interactive skills matrix, languages & Pokhara University",
-        keywords: "skills stack typescript nextjs go python aws rag",
+        title: "Craft & Stack",
+        subtitle: "Technical capabilities, education & languages",
+        keywords: "craft skills stack typescript nextjs go python aws rag",
         icon: Layers,
-        run: () => jumpTo("#arsenal"),
+        run: () => jumpTo("#craft"),
+      },
+      {
+        id: "sec-mindset",
+        group: "Sections",
+        title: "Mindset & Personality",
+        subtitle: "High ambitions, low ego, collaborative, sports-minded & tech-savvy",
+        keywords: "mindset personality values humble friendly sports collaborative ambitious",
+        icon: Compass,
+        run: () => jumpTo("#mindset"),
       },
       {
         id: "sec-contact",
         group: "Sections",
-        title: "Contact & Dispatch",
-        subtitle: "Copy email, download CV PDF, send inquiry",
-        keywords: "contact email phone hire message",
+        title: "Contact",
+        subtitle: "Email, phone, resume PDF & links",
+        keywords: "contact email phone hire",
         icon: Compass,
         run: () => jumpTo("#contact"),
       },
@@ -148,7 +157,7 @@ export function CommandPalette({
         id: `proj-${project.id}`,
         group: "Case Studies" as const,
         title: project.title,
-        subtitle: `${project.subtitle} — ${project.impactMetric}`,
+        subtitle: `${project.subtitle} · ${project.impactMetric}`,
         keywords: `${project.title} ${project.subtitle} ${project.technologies.join(" ")}`,
         icon: Layers,
         run: () => {
@@ -159,8 +168,8 @@ export function CommandPalette({
       ...EXPERIENCES.map((exp) => ({
         id: `exp-${exp.id}`,
         group: "Experience" as const,
-        title: `${exp.role} @ ${exp.company}`,
-        subtitle: `${exp.period} · ${exp.domain}`,
+        title: `${exp.role} · ${exp.company}`,
+        subtitle: exp.period,
         keywords: `${exp.company} ${exp.role} ${exp.stack.join(" ")}`,
         icon: Briefcase,
         run: () => jumpTo("#experience"),
@@ -168,7 +177,7 @@ export function CommandPalette({
       {
         id: "act-email",
         group: "Actions",
-        title: "Copy Email Address",
+        title: "Copy Email",
         subtitle: PROFILE.email,
         keywords: "copy email gmail contact",
         icon: Copy,
@@ -177,7 +186,7 @@ export function CommandPalette({
       {
         id: "act-phone",
         group: "Actions",
-        title: "Copy Phone Number",
+        title: "Copy Phone",
         subtitle: PROFILE.phone,
         keywords: "copy phone call nepal",
         icon: Copy,
@@ -201,7 +210,7 @@ export function CommandPalette({
       {
         id: "act-github",
         group: "Actions",
-        title: "Open GitHub Profile",
+        title: "Open GitHub",
         subtitle: "github.com/ashish44khanal",
         keywords: "github code repositories",
         icon: ExternalLink,
@@ -213,7 +222,7 @@ export function CommandPalette({
       {
         id: "act-linkedin",
         group: "Actions",
-        title: "Open LinkedIn Profile",
+        title: "Open LinkedIn",
         subtitle: "linkedin.com/in/aashish-khanal-44902a179",
         keywords: "linkedin profile network",
         icon: ExternalLink,
@@ -225,8 +234,8 @@ export function CommandPalette({
       {
         id: "act-theme-dark",
         group: "Actions",
-        title: "Switch Theme: Obsidian Dark",
-        subtitle: "Default dark-first engineering aesthetic",
+        title: "Theme: Dark",
+        subtitle: "Obsidian dark mode",
         keywords: "theme dark mode color",
         icon: Moon,
         run: () => {
@@ -237,20 +246,20 @@ export function CommandPalette({
       {
         id: "act-theme-light",
         group: "Actions",
-        title: "Switch Theme: High-Contrast Light",
+        title: "Theme: High-Contrast Light",
         subtitle: "Editorial paper light mode",
         keywords: "theme light mode contrast",
         icon: Sun,
         run: () => {
           setPreference("light");
-          setStatusMessage("Theme switched to high-contrast light mode.");
+          setStatusMessage("Theme switched to light mode.");
         },
       },
       {
         id: "act-theme-system",
         group: "Actions",
-        title: "Switch Theme: Follow System",
-        subtitle: "Match OS prefers-color-scheme",
+        title: "Theme: System",
+        subtitle: "Match OS appearance",
         keywords: "theme system os automatic",
         icon: Monitor,
         run: () => {
@@ -259,8 +268,6 @@ export function CommandPalette({
         },
       },
     ];
-
-    return items;
   }, [onClose, onSelectProject, setPreference]);
 
   const filtered = useMemo(() => {
@@ -306,7 +313,6 @@ export function CommandPalette({
       </h1>
 
       <div className="flex flex-col overflow-hidden">
-        {/* Search Bar */}
         <div className="flex items-center gap-3 border-b border-[var(--border-subtle)] px-4 py-3.5">
           <Search className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
           <label htmlFor="cmd-search-input" className="visually-hidden">
@@ -318,7 +324,7 @@ export function CommandPalette({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to project, experience, skill, or action..."
+            placeholder="Jump to section, project, or action..."
             autoFocus
             autoCorrect="off"
             autoCapitalize="none"
@@ -335,7 +341,6 @@ export function CommandPalette({
           </button>
         </div>
 
-        {/* Live Status */}
         <div aria-live="polite" className="visually-hidden">
           {statusMessage}
         </div>
@@ -345,11 +350,10 @@ export function CommandPalette({
           </div>
         ) : null}
 
-        {/* Command List */}
         <div className="max-h-[min(56vh,26rem)] overflow-y-auto p-2">
           {filtered.length === 0 ? (
             <p className="px-4 py-8 text-center text-sm text-[var(--text-muted)]">
-              No matching commands found for &ldquo;{query}&rdquo;.
+              No matches for &ldquo;{query}&rdquo;.
             </p>
           ) : (
             <ul className="space-y-1">
@@ -408,9 +412,8 @@ export function CommandPalette({
           )}
         </div>
 
-        {/* Footer Hints */}
-        <div className="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 px-4 py-2.5 font-mono text-[11px] text-[var(--text-muted)]">
-          <span>↑↓ navigate · ↵ execute</span>
+        <div className="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 px-4 py-2 font-mono text-[11px] text-[var(--text-muted)]">
+          <span>↑↓ navigate · ↵ select</span>
           <span>ESC close</span>
         </div>
       </div>

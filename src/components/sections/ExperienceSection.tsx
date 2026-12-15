@@ -3,25 +3,17 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Building2, Calendar, ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
 import { EXPERIENCES } from "@/lib/data";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const CATEGORY_BADGE: Record<string, string> = {
-  architecture: "border-[var(--accent-primary)]/35 bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]",
-  finops: "border-[var(--accent-warm)]/35 bg-[var(--accent-warm)]/10 text-[var(--accent-warm)]",
-  frontend: "border-[var(--accent-secondary)]/35 bg-[var(--accent-secondary)]/10 text-[var(--accent-secondary)]",
-  ai: "border-[var(--accent-secondary)]/35 bg-[var(--accent-secondary)]/10 text-[var(--accent-secondary)]",
-  leadership: "border-[var(--border-strong)] bg-[var(--bg-surface-2)] text-[var(--text-secondary)]",
-};
 
 export function ExperienceSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
-  const [expandedId, setExpandedId] = useState<string>(EXPERIENCES[0].id);
+  const prefersReduced = useReducedMotion();
+  const [showAllMap, setShowAllMap] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     const mm = gsap.matchMedia();
@@ -37,26 +29,13 @@ export function ExperienceSection() {
               ease: "none",
               scrollTrigger: {
                 trigger: sectionRef.current,
-                start: "top 72%",
-                end: "bottom 75%",
+                start: "top 75%",
+                end: "bottom 80%",
                 scrub: 0.4,
               },
             }
           );
         }
-
-        gsap.from("[data-exp-card]", {
-          y: 16,
-          duration: 0.55,
-          stagger: 0.08,
-          ease: "power2.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 82%",
-            once: true,
-          },
-        });
       }, sectionRef);
 
       return () => ctx.revert();
@@ -69,173 +48,166 @@ export function ExperienceSection() {
     <section
       id="experience"
       ref={sectionRef}
-      className="border-b border-[var(--border-subtle)] py-20 sm:py-24"
+      className="border-b border-[var(--border-subtle)] py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <div className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)]">
-              01 // Career Trajectory
+              01 // Experience
             </div>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-              Experience &amp; Architectural Impact
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+              Career Timeline
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
-            5+ years spanning full-stack product delivery, distributed event-driven microservices, enterprise AI interfaces, and cloud cost optimization.
+          <p className="font-mono text-xs text-[var(--text-muted)]">
+            2022 – Present · 4 Roles
           </p>
         </div>
 
-        {/* Timeline */}
-        <div className="relative mt-12 pl-6 sm:pl-10">
-          {/* Static background rail */}
+        <div className="relative mt-10 pl-6 sm:pl-8">
           <div
             aria-hidden="true"
-            className="absolute top-2 bottom-2 left-2 w-px bg-[var(--border-subtle)] sm:left-3.5"
+            className="absolute top-2 bottom-2 left-1.5 w-px bg-[var(--border-subtle)]"
           />
-          {/* Scroll-driven active rail */}
           <div
             ref={railRef}
             aria-hidden="true"
-            className="absolute top-2 bottom-2 left-2 w-px origin-top bg-gradient-to-b from-[var(--accent-primary)] via-[var(--accent-secondary)] to-[var(--accent-warm)] sm:left-3.5"
+            className="absolute top-2 bottom-2 left-1.5 w-px origin-top bg-gradient-to-b from-[var(--accent-primary)] via-[var(--accent-secondary)] to-[var(--accent-primary)]"
           />
 
-          <div className="space-y-6">
-            {EXPERIENCES.map((exp) => {
-              const isExpanded = expandedId === exp.id;
+          <div className="divide-y divide-[var(--border-subtle)]">
+            {EXPERIENCES.map((exp, idx) => {
+              const showAll = Boolean(showAllMap[exp.id]);
+              const featuredItems = exp.highlights.filter((h) => h.featured);
+              const extraItems = exp.highlights.filter((h) => !h.featured);
+
               return (
-                <article
+                <motion.article
                   key={exp.id}
-                  data-exp-card
-                  className="relative"
+                  initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.48, delay: idx * 0.06, ease: "easeOut" }}
+                  className={`relative ${idx === 0 ? "pb-8" : "py-8"} ${idx === EXPERIENCES.length - 1 ? "pb-0" : ""}`}
                 >
-                  {/* Node marker */}
                   <span
                     aria-hidden="true"
-                    className={cn(
-                      "absolute top-6 -left-[1.375rem] flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 sm:-left-[1.9375rem]",
+                    className={`absolute ${idx === 0 ? "top-2" : "top-10"} -left-[1.375rem] h-2.5 w-2.5 rounded-full border sm:-left-[1.875rem] ${
                       exp.status === "current"
-                        ? "border-[var(--accent-secondary)] bg-[var(--bg-canvas)] shadow-[0_0_12px_rgba(52,211,153,0.5)]"
-                        : "border-[var(--border-strong)] bg-[var(--bg-surface)]"
-                    )}
-                  >
-                    {exp.status === "current" ? (
-                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-secondary)]" />
-                    ) : null}
-                  </span>
+                        ? "border-[var(--accent-secondary)] bg-[var(--accent-secondary)] shadow-[0_0_10px_rgba(52,211,153,0.65)]"
+                        : "border-[var(--border-strong)] bg-[var(--bg-canvas)]"
+                    }`}
+                  />
 
-                  <SpotlightCard className="p-5 sm:p-7">
-                    <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-4 md:flex-row md:items-start">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                          <span
-                            className={cn(
-                              "rounded-full border px-2.5 py-0.5",
-                              exp.status === "current"
-                                ? "border-[var(--accent-secondary)]/40 bg-[var(--accent-secondary)]/10 text-[var(--accent-secondary)]"
-                                : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)]"
-                            )}
+                  <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
+                    <div>
+                      <h3 className="font-display text-lg font-semibold text-[var(--text-primary)] sm:text-xl">
+                        {exp.role}
+                      </h3>
+                      <div className="mt-0.5 flex flex-wrap items-center gap-2 text-sm text-[var(--text-secondary)]">
+                        {exp.companyUrl ? (
+                          <a
+                            href={exp.companyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 hover:text-[var(--accent-primary)]"
                           >
-                            {exp.status === "current" ? "Active Role" : exp.domain}
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 text-[var(--text-muted)]">
-                            <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                            {exp.period}
-                          </span>
-                        </div>
-
-                        <h3 className="mt-2.5 font-display text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
-                          {exp.role}
-                        </h3>
-
-                        <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-[var(--text-secondary)]">
-                          <Building2 className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
-                          {exp.companyUrl ? (
-                            <a
-                              href={exp.companyUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent-primary)]"
-                            >
-                              <span>{exp.company}</span>
-                              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                            </a>
-                          ) : (
-                            <span className="font-medium text-[var(--text-primary)]">
-                              {exp.company}
-                            </span>
-                          )}
-                          <span aria-hidden="true" className="text-[var(--text-muted)]">
-                            ·
-                          </span>
-                          <span className="text-xs text-[var(--text-muted)]">{exp.location}</span>
-                        </div>
+                            <span>{exp.company}</span>
+                            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <span>{exp.company}</span>
+                        )}
+                        <span aria-hidden="true" className="text-[var(--text-muted)]">
+                          ·
+                        </span>
+                        <span className="font-mono text-xs text-[var(--text-muted)]">
+                          {exp.domain}
+                        </span>
                       </div>
+                    </div>
 
+                    <span className="font-mono text-xs text-[var(--text-muted)]">
+                      {exp.period}
+                    </span>
+                  </div>
+
+                  <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {exp.summary}
+                  </p>
+
+                  <ul className="mt-4 space-y-2">
+                    {featuredItems.map((item) => (
+                      <li
+                        key={item.text}
+                        className="flex flex-wrap items-baseline justify-between gap-2 text-sm text-[var(--text-secondary)]"
+                      >
+                        <span className="flex items-baseline gap-2.5">
+                          <span aria-hidden="true" className="text-[var(--accent-primary)]">
+                            —
+                          </span>
+                          <span>{item.text}</span>
+                        </span>
+                        {item.metric ? (
+                          <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-primary)]">
+                            {item.metric}
+                          </span>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <AnimatePresence initial={false}>
+                    {showAll && extraItems.length > 0 ? (
+                      <motion.ul
+                        initial={prefersReduced ? false : { opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
+                        transition={{ duration: 0.28, ease: "easeOut" }}
+                        className="mt-2 space-y-2 overflow-hidden"
+                      >
+                        {extraItems.map((item) => (
+                          <li
+                            key={item.text}
+                            className="flex items-baseline gap-2.5 text-sm text-[var(--text-secondary)]"
+                          >
+                            <span aria-hidden="true" className="text-[var(--accent-primary)]">
+                              —
+                            </span>
+                            <span>{item.text}</span>
+                          </li>
+                        ))}
+                      </motion.ul>
+                    ) : null}
+                  </AnimatePresence>
+
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    <div className="font-mono text-[11px] text-[var(--text-muted)]">
+                      {exp.stack.join(" · ")}
+                    </div>
+
+                    {extraItems.length > 0 ? (
                       <button
                         type="button"
-                        onClick={() => setExpandedId(isExpanded ? "" : exp.id)}
-                        aria-expanded={isExpanded}
-                        aria-controls={`exp-details-${exp.id}`}
-                        className="inline-flex min-h-10 shrink-0 items-center gap-1.5 self-start rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-1.5 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                        onClick={() =>
+                          setShowAllMap((prev) => ({ ...prev, [exp.id]: !showAll }))
+                        }
+                        aria-expanded={showAll}
+                        className="inline-flex min-h-8 items-center gap-1 font-mono text-xs text-[var(--accent-primary)] hover:underline"
                       >
-                        <span>{isExpanded ? "Collapse" : `View ${exp.highlights.length} Highlights`}</span>
-                        {isExpanded ? (
+                        <span>
+                          {showAll ? "Show less" : `+${extraItems.length} more details`}
+                        </span>
+                        {showAll ? (
                           <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
                         ) : (
                           <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
                         )}
                       </button>
-                    </div>
-
-                    <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
-                      {exp.summary}
-                    </p>
-
-                    {/* Expandable Highlights */}
-                    <div
-                      id={`exp-details-${exp.id}`}
-                      hidden={!isExpanded}
-                      className="mt-5 space-y-3"
-                    >
-                      <ul className="space-y-2.5">
-                        {exp.highlights.map((item) => (
-                          <li
-                            key={item.text}
-                            className="flex flex-col gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-3.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
-                          >
-                            <span className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                              {item.text}
-                            </span>
-                            {item.metric ? (
-                              <span
-                                className={cn(
-                                  "inline-flex shrink-0 items-center self-start rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium whitespace-nowrap",
-                                  CATEGORY_BADGE[item.category]
-                                )}
-                              >
-                                {item.metric}
-                              </span>
-                            ) : null}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Stack Pills */}
-                    <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={`Technologies used at ${exp.company}`}>
-                      {exp.stack.map((tech) => (
-                        <li
-                          key={tech}
-                          className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-2)]/80 px-2.5 py-1 font-mono text-[11px] text-[var(--text-secondary)]"
-                        >
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-                  </SpotlightCard>
-                </article>
+                    ) : null}
+                  </div>
+                </motion.article>
               );
             })}
           </div>

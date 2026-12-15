@@ -17,47 +17,42 @@
 }
 
 :root {
-  /* Raw Dark Palette (Default: Dark-mode first) */
   --bg-canvas-dark: #07080a;
-  --bg-surface-dark: #0e1015;
+  --bg-surface-dark: #0d0f14;
   --bg-surface-2-dark: #151821;
-  --bg-glass-dark: rgba(14, 16, 21, 0.78);
-  --border-subtle-dark: rgba(255, 255, 255, 0.09);
+  --bg-glass-dark: rgba(7, 8, 10, 0.78);
+  --border-subtle-dark: rgba(255, 255, 255, 0.08);
   --border-strong-dark: rgba(255, 255, 255, 0.18);
   --text-primary-dark: #f4f5f7;
-  --text-secondary-dark: #b0b7c6;
-  --text-muted-dark: #848d9f;
+  --text-secondary-dark: #aeb5c4;
+  --text-muted-dark: #7d8699;
   --accent-primary-dark: #38bdf8;
   --accent-primary-ink-dark: #04131c;
   --accent-secondary-dark: #34d399;
   --accent-warm-dark: #fbbf24;
-  --accent-danger-dark: #fb7185;
-  --spotlight-dark: rgba(56, 189, 248, 0.12);
-  --grid-line-dark: rgba(255, 255, 255, 0.04);
+  --spotlight-dark: rgba(56, 189, 248, 0.09);
+  --grid-line-dark: rgba(255, 255, 255, 0.025);
   --scrollbar-track-dark: #0b0d11;
   --scrollbar-thumb-dark: #5b6476;
 
-  /* Raw High-Contrast Light Palette */
-  --bg-canvas-light: #f6f6f3;
+  --bg-canvas-light: #f7f7f4;
   --bg-surface-light: #ffffff;
   --bg-surface-2-light: #ecece8;
-  --bg-glass-light: rgba(255, 255, 255, 0.86);
-  --border-subtle-light: rgba(11, 13, 18, 0.12);
-  --border-strong-light: rgba(11, 13, 18, 0.26);
+  --bg-glass-light: rgba(247, 247, 244, 0.86);
+  --border-subtle-light: rgba(11, 13, 18, 0.1);
+  --border-strong-light: rgba(11, 13, 18, 0.24);
   --text-primary-light: #0b0d12;
   --text-secondary-light: #2e3545;
-  --text-muted-light: #515a6e;
+  --text-muted-light: #525b70;
   --accent-primary-light: #0369a1;
   --accent-primary-ink-light: #ffffff;
   --accent-secondary-light: #047857;
   --accent-warm-light: #b45309;
-  --accent-danger-light: #be123c;
-  --spotlight-light: rgba(3, 105, 161, 0.09);
-  --grid-line-light: rgba(11, 13, 18, 0.055);
+  --spotlight-light: rgba(3, 105, 161, 0.07);
+  --grid-line-light: rgba(11, 13, 18, 0.035);
   --scrollbar-track-light: #e5e5e0;
   --scrollbar-thumb-light: #6b7280;
 
-  /* Semantic tokens default to dark-first */
   --bg-canvas: var(--bg-canvas-dark);
   --bg-surface: var(--bg-surface-dark);
   --bg-surface-2: var(--bg-surface-2-dark);
@@ -71,7 +66,6 @@
   --accent-primary-ink: var(--accent-primary-ink-dark);
   --accent-secondary: var(--accent-secondary-dark);
   --accent-warm: var(--accent-warm-dark);
-  --accent-danger: var(--accent-danger-dark);
   --spotlight-glow: var(--spotlight-dark);
   --grid-line: var(--grid-line-dark);
   --scrollbar-track: var(--scrollbar-track-dark);
@@ -107,7 +101,6 @@
     --accent-primary-ink: light-dark(var(--accent-primary-ink-light), var(--accent-primary-ink-dark));
     --accent-secondary: light-dark(var(--accent-secondary-light), var(--accent-secondary-dark));
     --accent-warm: light-dark(var(--accent-warm-light), var(--accent-warm-dark));
-    --accent-danger: light-dark(var(--accent-danger-light), var(--accent-danger-dark));
     --spotlight-glow: light-dark(var(--spotlight-light), var(--spotlight-dark));
     --grid-line: light-dark(var(--grid-line-light), var(--grid-line-dark));
     --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
@@ -115,7 +108,6 @@
   }
 }
 
-/* Fallback for browsers without light-dark() when explicitly toggled to light or system-light */
 @supports not (color: light-dark(white, black)) {
   :root[data-theme="light"] {
     --bg-canvas: var(--bg-canvas-light);
@@ -131,7 +123,6 @@
     --accent-primary-ink: var(--accent-primary-ink-light);
     --accent-secondary: var(--accent-secondary-light);
     --accent-warm: var(--accent-warm-light);
-    --accent-danger: var(--accent-danger-light);
     --spotlight-glow: var(--spotlight-light);
     --grid-line: var(--grid-line-light);
     --scrollbar-track: var(--scrollbar-track-light);
@@ -153,7 +144,6 @@
       --accent-primary-ink: var(--accent-primary-ink-light);
       --accent-secondary: var(--accent-secondary-light);
       --accent-warm: var(--accent-warm-light);
-      --accent-danger: var(--accent-danger-light);
       --spotlight-glow: var(--spotlight-light);
       --grid-line: var(--grid-line-light);
       --scrollbar-track: var(--scrollbar-track-light);
@@ -198,13 +188,11 @@ body {
   color: var(--accent-primary-ink);
 }
 
-/* High-contrast accessible focus ring */
-:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+:where(a, button, input, [tabindex]):focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 3px;
 }
 
-/* Visually hidden utility keeping accessibility tree intact */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -217,25 +205,18 @@ body {
   white-space: nowrap !important;
 }
 
-/* Subtle editorial grid + film noise */
 .editorial-grid {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background-size: 72px 72px;
 }
 
-.noise-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  opacity: 0.03;
-}
-
-/* Mandatory native dialog scroll-chaining containment */
 dialog:modal {
   overscroll-behavior: contain;
   margin: auto;
-  max-width: min(92vw, 54rem);
-  max-height: min(88dvh, 52rem);
+  max-width: min(92vw, 48rem);
+  max-height: min(88dvh, 50rem);
   border: 1px solid var(--border-strong);
   background-color: var(--bg-surface);
   color: var(--text-primary);
@@ -250,17 +231,17 @@ dialog::backdrop {
 
 @media (prefers-reduced-motion: no-preference) {
   dialog[open] {
-    animation: dialog-enter 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: dialog-enter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
   dialog[open]::backdrop {
-    animation: backdrop-enter 0.22s ease-out;
+    animation: backdrop-enter 0.2s ease-out;
   }
 }
 
 @keyframes dialog-enter {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.985);
+    transform: translateY(8px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -277,27 +258,9 @@ dialog::backdrop {
   }
 }
 
-/* Deferred form validation styling (:user-invalid + fallback) */
-.field-control:is(:user-invalid, .user-invalid-fallback) {
-  border-color: var(--accent-danger);
-}
-
-.field-control:is(:user-valid, .user-valid-fallback) {
-  border-color: var(--accent-secondary);
-}
-
-.field-error {
-  display: none;
-}
-
-.field-control:is(:user-invalid, .user-invalid-fallback) ~ .field-error {
-  display: flex;
-}
-
-/* Content visibility optimization for below-the-fold sections */
 .cv-section {
   content-visibility: auto;
-  contain-intrinsic-size: auto 720px;
+  contain-intrinsic-size: auto 620px;
 }
 
 @media (forced-colors: active) {

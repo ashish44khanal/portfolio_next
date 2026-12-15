@@ -2,8 +2,6 @@ export interface MetricItem {
   id: string;
   value: string;
   label: string;
-  context: string;
-  accent: "cyan" | "emerald" | "amber" | "neutral";
 }
 
 export interface ExperienceItem {
@@ -19,7 +17,7 @@ export interface ExperienceItem {
   highlights: {
     text: string;
     metric?: string;
-    category: "architecture" | "finops" | "frontend" | "ai" | "leadership";
+    featured?: boolean;
   }[];
   stack: string[];
   skillRefs: string[];
@@ -41,6 +39,7 @@ export interface ProjectItem {
   categoryLabel: string;
   impactMetric: string;
   impactDetail: string;
+  overview: string;
   problem: string;
   solution: string;
   architectureSummary: string;
@@ -49,13 +48,15 @@ export interface ProjectItem {
   technologies: string[];
   skillRefs: string[];
   githubUrl: string;
+  githubLabel?: string;
+  liveUrl?: string;
+  liveLabel?: string;
 }
 
 export interface SkillCategory {
   id: string;
   title: string;
   code: string;
-  description: string;
   items: {
     name: string;
     context: string;
@@ -68,13 +69,21 @@ export interface EducationItem {
   period: string;
 }
 
+export function getSiteUrl(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  return "http://localhost:3000";
+}
+
 export const PROFILE = {
   name: "Aashish Khanal",
   initials: "AK",
-  brand: "askcanvas.site",
-  siteUrl: "https://askcanvas.site",
   title: "Full Stack Software Engineer",
-  currentRole: "Lead Software Engineer",
+  currentRole: "Sr. Software Engineer",
   currentCompany: "Metalogic Pvt. Ltd.",
   location: "Kathmandu, Nepal",
   phone: "+977-9867842300",
@@ -85,9 +94,9 @@ export const PROFILE = {
   yearsExperience: "5+ Years",
   headline: "Architecting Full-Stack Systems & AI Products That Scale.",
   subheadline:
-    "Full Stack Software Engineer with 5+ years delivering TypeScript, React, and Next.js interfaces backed by Go, NestJS, and FastAPI microservices, event-driven workers, and production LLM/RAG pipelines on AWS.",
+    "Full Stack Software Engineer with 5+ years delivering TypeScript, React, and Next.js interfaces backed by Go, NestJS, and FastAPI microservices, RAG pipelines, and AWS.",
   summary:
-    "Versatile and adaptive Full Stack Software Engineer with 5+ years of experience designing and delivering end-to-end web and AI-powered solutions across travel ticketing, e-commerce, digital media, and AI platforms. Specialized in high-performance frontend architecture using TypeScript, React, and Next.js, backed by microservices architectures built with NestJS, FastAPI, and PostgreSQL and cloud deployment on AWS and Docker. Experienced in event-driven design, observability, and cost-efficient cloud infrastructure—owning projects from product design through deployment while mentoring engineers and collaborating closely with cross-functional stakeholders.",
+    "Full Stack Software Engineer with 5+ years of experience designing and delivering end-to-end web and AI-powered solutions across travel ticketing, e-commerce, digital media, and AI platforms. Specialized in TypeScript, React, and Next.js frontends backed by NestJS, Go, FastAPI, and PostgreSQL microservices on AWS.",
   languages: [
     { name: "Nepali", level: "Native" },
     { name: "English", level: "Fluent" },
@@ -105,6 +114,33 @@ export const PROFILE = {
       period: "2012 – 2024",
     },
   ] satisfies EducationItem[],
+  personality: {
+    eyebrow: "04 // Mindset",
+    headline: "High Ambitions. Low Ego.",
+    bio: "Beyond architecture and production deployments, I'm a friendly, sports-minded, tech-savvy engineer—humble in how I listen, collaborative in how I build, and ambitious about the craft and impact of what we ship.",
+    traits: [
+      {
+        title: "Low Ego & Humble",
+        description:
+          "Strong ideas held loosely—open to feedback, eager to learn from peers, and quick to share credit.",
+      },
+      {
+        title: "Collaborative & Friendly",
+        description:
+          "Approachable teammate who enjoys mentoring, pairing, and bridging engineering with design and product.",
+      },
+      {
+        title: "Sports-Minded",
+        description:
+          "Brings team-sport discipline, composure under pressure, and steady positive energy from the pitch to the codebase.",
+      },
+      {
+        title: "Tech-Savvy & Ambitious",
+        description:
+          "Driven by genuine curiosity and high standards—constantly exploring AI tooling, clean systems, and sharper craft.",
+      },
+    ],
+  },
 } as const;
 
 export const HERO_METRICS: MetricItem[] = [
@@ -112,96 +148,65 @@ export const HERO_METRICS: MetricItem[] = [
     id: "years",
     value: "5+ Yrs",
     label: "Full-Stack & AI Delivery",
-    context: "Travel ticketing, e-commerce, digital media & AI platforms",
-    accent: "cyan",
+  },
+  {
+    id: "traffic",
+    value: "4K+ / Day",
+    label: "Unique Visitors (GaadiNepal)",
   },
   {
     id: "design-system",
     value: "~70%",
-    label: "Faster UI Maintenance",
-    context: "Shared design system & component library across portals",
-    accent: "emerald",
+    label: "UI Dev Time Saved",
   },
   {
     id: "aws-cost",
     value: "30%",
     label: "AWS Billing Reduction",
-    context: "EventBridge UAT/dev schedules, Lambda & ECS Auto Scaling",
-    accent: "amber",
-  },
-  {
-    id: "scraper-scale",
-    value: "800+ / <4h",
-    label: "Authenticated Records",
-    context: "Resilient Redis Streams + LLM parsing pipeline at scale",
-    accent: "cyan",
   },
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "metalogic",
-    role: "Lead Software Engineer",
+    role: "Sr. Software Engineer",
     company: "Metalogic Pvt. Ltd.",
     period: "May 2026 – Present",
     location: "Nepal",
     status: "current",
-    domain: "Travel Tech • FinOps • Microservices",
+    domain: "Travel Tech · FinOps · Microservices",
     summary:
-      "Technical owner of backend microservices, production flight booking infrastructure, financial payout automation, AWS cost optimization, observability, and a multi-portal design system.",
+      "Technical owner of backend microservices, production flight booking, payout automation, AWS cost reduction, observability, and a multi-portal design system.",
     highlights: [
       {
-        text: "Took technical ownership of the backend, designing and implementing a microservices architecture.",
-        category: "architecture",
+        text: "Built and launched a full-fledged flight booking system, live in production handling 20+ reservations daily.",
+        metric: "20+ daily bookings",
+        featured: true,
       },
       {
-        text: "Built and launched a full-fledged flight booking system, now live in production and handling 20+ reservations daily.",
-        metric: "20+ daily live bookings",
-        category: "architecture",
+        text: "Reduced AWS billing by 30% via Amazon EventBridge UAT/dev server scheduling, AWS Lambda, and ECS Auto Scaling Groups.",
+        metric: "30% AWS cut",
+        featured: true,
       },
       {
-        text: "Improved performance of notifications and heavy computations by implementing an event-driven microservices architecture delegating work to separate workers.",
-        category: "architecture",
+        text: "Designed a shared design system & component library across portals, reducing component dev and maintenance time by almost 70%.",
+        metric: "~70% faster UI",
+        featured: true,
       },
       {
-        text: "Implemented an observability stack (Grafana Loki, Prometheus, Grafana Tempo) to make the application production-ready.",
-        category: "architecture",
+        text: "Took technical ownership of backend microservices architecture and delegated heavy workloads via event-driven workers.",
       },
       {
-        text: "Built key financial features, including payout management that calculates, distributes, and automates owner and platform commissions for each ticket.",
-        metric: "Automated ticket payouts",
-        category: "architecture",
+        text: "Built financial payout management automating owner and platform commissions for each ticket.",
       },
       {
-        text: "Reduced AWS billing by 30% by scheduling UAT and development servers to shut down via Amazon EventBridge and shifting services onto AWS Lambda and ECS Auto Scaling Groups.",
-        metric: "30% AWS cost cut",
-        category: "finops",
+        text: "Implemented a production observability stack (Grafana Loki, Prometheus, Grafana Tempo).",
       },
       {
-        text: "Designed and built a design system and shared component library used across multiple portals, reducing development and maintenance time for common components by almost 70%.",
-        metric: "~70% dev time saved",
-        category: "frontend",
-      },
-      {
-        text: "Worked closely with the product designer on the frontend to simplify user flows and partnered with business development to scope features and plan engineering delivery.",
-        category: "leadership",
+        text: "Partnered with product design and business development to simplify UX and plan engineering delivery.",
       },
     ],
-    stack: [
-      "Microservices",
-      "Event-Driven Architecture",
-      "TypeScript",
-      "React.js",
-      "Next.js",
-      "PostgreSQL",
-      "AWS Lambda",
-      "AWS ECS",
-      "Amazon EventBridge",
-      "Grafana Loki",
-      "Prometheus",
-      "Grafana Tempo",
-      "Design Systems",
-    ],
+    stack: ["TypeScript", "Next.js", "Microservices", "PostgreSQL", "AWS ECS/Lambda", "Grafana"],
     skillRefs: [
       "TypeScript",
       "React.js",
@@ -226,39 +231,26 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "May 2023 – April 2026",
     location: "Kathmandu, Nepal",
     status: "past",
-    domain: "Enterprise AI Studio • RAG • Data Visualization",
+    domain: "AI Studio · RAG · Visualization",
     summary:
-      "Core frontend engineer on AI Studio—a unified platform for integrating and managing diverse AI engines—while leading internal RAG research and knowledge-sharing.",
+      "Frontend engineer on AI Studio—a unified platform for managing diverse AI engines—and internal RAG knowledge-sharing facilitator.",
     highlights: [
       {
-        text: "Frontend developer on AI Studio, a unified platform for integrating and managing diverse AI engines; delivered core features end to end with React, TanStack Query and Table, Tailwind CSS, ECharts, and SSE.",
-        metric: "End-to-end AI Studio UI",
-        category: "frontend",
+        text: "Delivered AI Studio features end to end with React, Jest, TanStack Query & Table, Tailwind CSS, ECharts, and SSE.",
+        metric: "AI Studio UI",
+        featured: true,
       },
       {
-        text: "Ran internal knowledge-sharing sessions on Retrieval-Augmented Generation (RAG), enabling the engineering team to build RAG-based solutions and improving team efficiency.",
-        metric: "RAG enablement lead",
-        category: "ai",
-      },
-      {
-        text: "Researched AI and emerging technologies, mastering RAG architectures and building hands-on LLM projects.",
-        category: "ai",
+        text: "Ran internal knowledge-sharing sessions on Retrieval-Augmented Generation (RAG) and built hands-on RAG projects.",
+        metric: "RAG Enablement",
+        featured: true,
       },
     ],
-    stack: [
-      "React.js",
-      "TypeScript",
-      "TanStack Query",
-      "TanStack Table",
-      "Tailwind CSS",
-      "ECharts",
-      "Server-Sent Events (SSE)",
-      "RAG",
-      "LangChain",
-    ],
+    stack: ["React.js", "Jest", "TanStack Query", "TanStack Table", "Tailwind CSS", "ECharts", "SSE"],
     skillRefs: [
       "TypeScript",
       "React.js",
+      "Jest",
       "Tailwind CSS",
       "TanStack Query",
       "TanStack Table",
@@ -276,17 +268,17 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "November 2022 – April 2023",
     location: "Nepal",
     status: "past",
-    domain: "Production Web Engineering",
+    domain: "Web Engineering",
     summary:
-      "Contributed to production software delivery while collaborating closely with senior engineering mentors.",
+      "Collaborated with senior engineers on production web applications including SALT and MILAP.",
     highlights: [
       {
-        text: "Learned from senior engineers while contributing to production-ready products, including SALT and MILAP.",
+        text: "Contributed to production-ready products SALT and MILAP alongside senior engineers.",
         metric: "SALT & MILAP",
-        category: "frontend",
+        featured: true,
       },
     ],
-    stack: ["JavaScript", "TypeScript", "React.js", "HTML", "CSS", "Git"],
+    stack: ["JavaScript", "TypeScript", "React.js", "HTML", "CSS"],
     skillRefs: ["JavaScript", "TypeScript", "React.js", "Code Reviews", "Agile/Scrum"],
   },
   {
@@ -296,17 +288,17 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "January 2022 – November 2023",
     location: "Nepal",
     status: "past",
-    domain: "EdTech • Full-Stack Engineering",
+    domain: "EdTech · Full-Stack",
     summary:
-      "Full-stack contributor across frontend interfaces and backend application features for an e-learning platform.",
+      "Full-stack contributor across frontend and backend features for Sikkai, an e-learning platform.",
     highlights: [
       {
-        text: "Contributed at the full-stack level to Sikkai, an e-learning platform, across both frontend and backend features.",
-        metric: "Sikkai E-Learning",
-        category: "architecture",
+        text: "Built full-stack frontend and backend features for the Sikkai e-learning platform.",
+        metric: "Sikkai",
+        featured: true,
       },
     ],
-    stack: ["JavaScript", "Node.js", "Express.js", "React.js", "PostgreSQL", "SQL"],
+    stack: ["JavaScript", "React.js", "Node.js", "Express.js", "PostgreSQL"],
     skillRefs: ["JavaScript", "React.js", "Node.js", "Express.js", "SQL", "PostgreSQL"],
   },
 ];
@@ -315,19 +307,21 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "eyaatri",
     title: "Eyaatri",
-    subtitle: "End-to-End Bus & Flight Booking Platform (Nepal)",
-    role: "Lead Developer & End-to-End Owner",
+    subtitle: "Bus & Flight Booking Platform (Nepal)",
+    role: "Sr. Developer & End-to-End Owner",
     category: "fullstack",
     categoryLabel: "Full-Stack & Cloud",
-    impactMetric: "Multi-Module Ticketing + Go Microservices",
+    impactMetric: "Go + Redis Microservices",
     impactDetail:
-      "Owned product design, Go/Redis microservices architecture, AWS infrastructure, CI/CD, and engineering delivery.",
+      "Owned product design, microservices architecture, AWS infrastructure, CI/CD, and engineering delivery.",
+    overview:
+      "End-to-end travel platform handling booking, organization management, dynamic fares & schedules, ticketing, and billing.",
     problem:
       "Unified multi-operator bus and flight inventory, dynamic fare rules, organizational portals, and automated billing required low-latency search paired with fault-tolerant transactional ticketing.",
     solution:
-      "Architected a Go-backed microservices platform with Redis caching, PostgreSQL transactional integrity, and a Next.js / React frontend deployed cleanly via GitHub Actions on AWS.",
+      "Architected Go microservices backed by Redis caching, PostgreSQL transactional integrity, and Next.js / React portals deployed via GitHub Actions on AWS.",
     architectureSummary:
-      "Next.js client interfaces communicate with Go microservices backed by Redis caching and PostgreSQL relational modules across booking, organization management, fare/schedule engines, ticketing, and billing.",
+      "Next.js client portals communicate with Go microservices backed by Redis caching and PostgreSQL relational modules across booking, organization management, fare/schedule engines, ticketing, and billing.",
     pipeline: [
       {
         id: "client",
@@ -356,19 +350,10 @@ export const PROJECTS: ProjectItem[] = [
     ],
     highlights: [
       "Owned end-to-end delivery from product design and system architecture through AWS deployment and team coordination.",
-      "Built core modules: booking engine, organization management, fare & schedule management, ticketing, and billing.",
-      "Automated CI/CD deployment pipelines via GitHub Actions onto AWS cloud infrastructure.",
+      "Built booking engine, organization management, fare & schedule management, ticketing, and billing modules.",
+      "Automated CI/CD deployment pipelines via GitHub Actions onto AWS.",
     ],
-    technologies: [
-      "Go",
-      "Redis",
-      "Next.js",
-      "React.js",
-      "PostgreSQL",
-      "AWS",
-      "GitHub Actions",
-      "Claude Code",
-    ],
+    technologies: ["Go", "Redis", "Next.js", "PostgreSQL", "AWS", "GitHub Actions"],
     skillRefs: [
       "Go",
       "Redis",
@@ -382,153 +367,80 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/ashish44khanal",
   },
   {
-    id: "ecomm-scraper",
-    title: "E-Comm Scraper",
-    subtitle: "High-Performance Data Extraction Engine",
-    role: "Lead Developer & Systems Architect",
-    category: "ai",
-    categoryLabel: "AI & Distributed Pipelines",
-    impactMetric: "800+ Authenticated Records in < 4 Hours",
+    id: "gaadinepal",
+    title: "GaadiNepal",
+    subtitle: "High-Traffic Platform on AWS",
+    role: "CTO & Product Owner",
+    category: "fullstack",
+    categoryLabel: "Full-Stack & AWS",
+    impactMetric: "4K+ Daily Unique Visitors",
     impactDetail:
-      "Processes authenticated multi-marketplace data across Amazon, Wayfair, and Upwork with automated OTP & anti-bot resilience.",
+      "Architected and deployed end-to-end on AWS, scaling to 4,000+ unique visitors every day while guiding team growth and product strategy.",
+    overview:
+      "Architected and deployed end-to-end on AWS serving 4,000+ daily unique visitors while steering product roadmap, business alignment, and engineering team growth.",
     problem:
-      "Extracting structured records behind authenticated, bot-protected marketplaces (Amazon, Wayfair, Upwork) breaks brittle CSS selectors and fails under rate limits or OTP challenges.",
+      "Scaling consumer web traffic to 4,000+ daily unique visitors while keeping a small engineering team aligned across business priorities, product ownership, and feature velocity.",
     solution:
-      "Designed an event-driven Redis Streams microservice pipeline combining `nodriver`, `rnet`, residential proxies, browser fingerprint rotation, OTP automation, and LLM-based dynamic parsing.",
+      "Owned system architecture, AWS cloud deployment, and product roadmap planning as CTO—empowering engineers with clear technical ownership to design, ship, and grow.",
     architectureSummary:
-      "Redis Streams coordinates distributed extraction workers equipped with anti-bot transport (`nodriver` / `rnet` + residential proxies + OTP automation), feeding raw DOM payloads into dynamic LLM parsers.",
+      "End-to-end AWS production architecture built for reliable high-traffic delivery (4K+ daily unique visitors), paired with structured business-engineering planning and delegated feature architecture.",
     pipeline: [
       {
-        id: "session",
-        label: "Auth & OTP Automation",
-        detail: "Session management, residential proxies & fingerprint control",
+        id: "product",
+        label: "Product & Business Plan",
+        detail: "Roadmapping features aligned with business and user growth",
         layer: "client",
       },
       {
-        id: "extract",
-        label: "nodriver & rnet Workers",
-        detail: "Resilient multi-target browser & HTTP extraction",
+        id: "arch",
+        label: "System Architecture",
+        detail: "End-to-end architectural design & modular feature ownership",
         layer: "gateway",
       },
       {
-        id: "stream",
-        label: "Redis Streams Bus",
-        detail: "Backpressure-safe job queuing & worker orchestration",
-        layer: "worker",
-      },
-      {
-        id: "llm",
-        label: "LLM Dynamic Parsing",
-        detail: "800+ structured records in <4h across 3 marketplaces",
-        layer: "ai",
-      },
-    ],
-    highlights: [
-      "Designed resilient microservices architecture with Redis Streams for high-throughput decoupled worker execution.",
-      "Implemented LLM-driven dynamic parsing so extraction adapts cleanly across Amazon, Wayfair, and Upwork page mutations.",
-      "Solved authenticated session lifecycles using automated OTP handling, residential proxies, and browser fingerprinting mitigation.",
-    ],
-    technologies: [
-      "Redis Streams",
-      "LLMs (dynamic parsing)",
-      "Residential Proxies",
-      "Browser Fingerprinting",
-      "nodriver",
-      "rnet",
-      "OTP Automation",
-    ],
-    skillRefs: [
-      "Python",
-      "Redis Streams",
-      "Microservices",
-      "Event-Driven Architecture",
-      "LLM Integration (Gemini)",
-    ],
-    githubUrl: "https://github.com/ashish44khanal",
-  },
-  {
-    id: "sellish",
-    title: "Sellish",
-    subtitle: "AI-Powered Product Listing Mobile Application",
-    role: "Backend & ML Pipeline Lead",
-    category: "ai",
-    categoryLabel: "AI / ML & Async Backend",
-    impactMetric: "Real-Time SSE + Multi-Marketplace Sync",
-    impactDetail:
-      "Extracts structured product metadata from images via Gemini 2.5 Flash, benchmarks competitive prices via SerpAPI, and publishes to eBay & Amazon.",
-    problem:
-      "Creating accurate marketplace listings manually from product photos—including pricing research and multi-channel publishing—creates heavy friction for sellers.",
-    solution:
-      "Led FastAPI + LangChain + Pydantic backend & ML pipeline architecture using Gemini 2.5 Flash for vision extraction, Google SERP API for live pricing intelligence, RabbitMQ async queues, S3 media storage, and SSE progress streaming.",
-    architectureSummary:
-      "Media uploads land in AWS S3 and trigger FastAPI/RabbitMQ pipelines where Gemini 2.5 Flash + LangChain/Pydantic extract structured specs, SerpAPI benchmarks pricing, and SSE streams live status before publishing to eBay & Amazon.",
-    pipeline: [
-      {
-        id: "upload",
-        label: "AWS S3 + FastAPI",
-        detail: "Product image ingestion & schema validation",
-        layer: "client",
-      },
-      {
-        id: "vision",
-        label: "Gemini 2.5 Flash + LangChain",
-        detail: "Multimodal image extraction into strict Pydantic models",
-        layer: "ai",
-      },
-      {
-        id: "pricing",
-        label: "SerpAPI + RabbitMQ",
-        detail: "Async competitive pricing & marketplace task workers",
-        layer: "worker",
-      },
-      {
-        id: "publish",
-        label: "SSE Stream → eBay & Amazon",
-        detail: "Real-time mobile progress updates & multi-channel publishing",
+        id: "aws",
+        label: "AWS Deployment",
+        detail: "Production cloud infrastructure serving 4K+ unique visitors daily",
         layer: "data",
       },
+      {
+        id: "team",
+        label: "Engineering Mentorship",
+        detail: "Guiding progress, motivation, and autonomous feature architecture",
+        layer: "worker",
+      },
     ],
     highlights: [
-      "Used Gemini 2.5 Flash with LangChain and Pydantic schemas for reliable structured product extraction from photos.",
-      "Integrated Google SERP API (SerpAPI) to compute competitive marketplace pricing automatically.",
-      "Streamed live pipeline progress to mobile clients via Server-Sent Events (SSE) while orchestrating RabbitMQ workers for eBay & Amazon publishing.",
+      "Working as CTO & Product Owner to drive system architecture, design, and combined business/development planning.",
+      "Architected and deployed the entire platform on AWS, serving 4,000+ unique visitors every day.",
+      "Mentoring a small engineering team—tracking growth, sustaining motivation, and granting ownership to architect new features.",
     ],
-    technologies: [
-      "FastAPI",
-      "LangChain",
-      "Pydantic",
-      "SerpAPI",
-      "SSE",
-      "RabbitMQ",
-      "AWS S3",
-      "Gemini 2.5 Flash",
-    ],
+    technologies: ["AWS", "System Architecture", "Product Ownership", "Team Mentorship"],
     skillRefs: [
-      "Python",
-      "FastAPI",
-      "LangChain",
-      "Pydantic",
-      "LLM Integration (Gemini)",
-      "RabbitMQ",
-      "Server-Sent Events (SSE)",
       "AWS (EC2, ECS, ECR, ALB, VPC, S3, CloudFront, Lambda, RDS, IAM, Route 53)",
+      "Technical Mentorship",
+      "Stakeholder Management",
+      "Cross-functional Collaboration",
+      "Agile/Scrum",
     ],
     githubUrl: "https://github.com/ashish44khanal",
   },
   {
     id: "time-magazine",
     title: "Time Magazine",
-    subtitle: "Digital Publishing Platform & AI Recommendations",
+    subtitle: "Digital Publishing Platform",
     role: "Frontend Architect & GraphQL Integrator",
     category: "web",
-    categoryLabel: "High-Scale Digital Media",
-    impactMetric: "Next.js 14 + Parse.ly AI Personalization",
+    categoryLabel: "Digital Media",
+    impactMetric: "Next.js 14 + Parse.ly AI",
     impactDetail:
-      "Revamped customer-facing publishing experience with Next.js 14, GraphQL/Apollo, WordPress VIP, and Parse.ly personalized recommendations.",
+      "Revamped customer-facing app with Next.js 14 & GraphQL and independently architected Parse.ly recommendations.",
+    overview:
+      "High-scale publishing platform built with Next.js 14, GraphQL, Apollo Client, WordPress VIP, and Parse.ly personalized discovery.",
     problem:
-      "High-traffic editorial publishing requires instant page rendering, seamless CMS editorial workflows, and personalized content discovery without degrading core web performance.",
+      "High-traffic editorial publishing requires instant rendering, seamless CMS editorial workflows, and personalized discovery without degrading core web vitals.",
     solution:
-      "Revamped the customer-facing Next.js 14 + GraphQL (Apollo Client) experience, integrated WordPress VIP editorial collections, and independently architected user-specific article recommendations in partnership with the Parse.ly team.",
+      "Revamped the customer-facing Next.js 14 + GraphQL (Apollo Client) experience, published WordPress VIP collections, and independently architected user-specific Parse.ly recommendations.",
     architectureSummary:
       "WordPress VIP editorial content flows through GraphQL & Apollo Client into a revamped Next.js 14 frontend enriched by an independently architected Parse.ly AI recommendation engine.",
     pipeline: [
@@ -559,161 +471,384 @@ export const PROJECTS: ProjectItem[] = [
     ],
     highlights: [
       "Revamped the customer-facing publishing application using Next.js 14 and GraphQL with Apollo Client.",
-      "Independently architected and implemented the AI-driven, user-specific article recommendation system in collaboration with the Parse.ly team.",
+      "Independently architected and implemented the AI-driven article recommendation system with Parse.ly.",
       "Delivered new editorial collections powered by WordPress VIP.",
     ],
-    technologies: ["Next.js 14", "GraphQL", "Apollo Client", "WordPress VIP", "Parse.ly AI"],
+    technologies: ["Next.js 14", "GraphQL", "Apollo Client", "WordPress VIP", "Parse.ly"],
     skillRefs: ["TypeScript", "Next.js", "React.js", "GraphQL"],
+    githubUrl: "https://github.com/ashish44khanal",
+  },
+  {
+    id: "sellish",
+    title: "Sellish",
+    subtitle: "AI-Powered Product Listing Mobile App",
+    role: "Sr. Backend & ML Engineer",
+    category: "ai",
+    categoryLabel: "AI / ML Backend",
+    impactMetric: "Gemini 2.5 Flash + SSE",
+    impactDetail:
+      "Extracts image metadata with Gemini 2.5 Flash, benchmarks pricing via SerpAPI, and publishes to eBay & Amazon.",
+    overview:
+      "FastAPI & LangChain ML pipeline extracting product specs from photos, pricing via SerpAPI, and streaming real-time SSE status.",
+    problem:
+      "Creating accurate marketplace listings manually from product photos—including pricing research and multi-channel publishing—creates heavy friction for sellers.",
+    solution:
+      "Built a FastAPI + LangChain + Pydantic pipeline using Gemini 2.5 Flash for vision extraction, Google SERP API for competitive pricing, RabbitMQ queues, AWS S3, and SSE live updates.",
+    architectureSummary:
+      "Media uploads land in AWS S3 and trigger FastAPI/RabbitMQ pipelines where Gemini 2.5 Flash + LangChain/Pydantic extract structured specs, SerpAPI benchmarks pricing, and SSE streams live status before publishing to eBay & Amazon.",
+    pipeline: [
+      {
+        id: "upload",
+        label: "AWS S3 + FastAPI",
+        detail: "Product image ingestion & schema validation",
+        layer: "client",
+      },
+      {
+        id: "vision",
+        label: "Gemini 2.5 Flash + LangChain",
+        detail: "Multimodal image extraction into strict Pydantic models",
+        layer: "ai",
+      },
+      {
+        id: "pricing",
+        label: "SerpAPI + RabbitMQ",
+        detail: "Async competitive pricing & marketplace task workers",
+        layer: "worker",
+      },
+      {
+        id: "publish",
+        label: "SSE Stream → eBay & Amazon",
+        detail: "Real-time mobile progress updates & multi-channel publishing",
+        layer: "data",
+      },
+    ],
+    highlights: [
+      "Used Gemini 2.5 Flash with LangChain and Pydantic schemas for reliable structured extraction from photos.",
+      "Integrated Google SERP API (SerpAPI) to compute competitive marketplace pricing automatically.",
+      "Streamed live pipeline progress via SSE while orchestrating RabbitMQ workers for eBay & Amazon publishing.",
+    ],
+    technologies: ["FastAPI", "LangChain", "Gemini 2.5 Flash", "RabbitMQ", "SSE", "AWS S3"],
+    skillRefs: [
+      "Python",
+      "FastAPI",
+      "LangChain",
+      "Pydantic",
+      "LLM Integration (Gemini)",
+      "RabbitMQ",
+      "Server-Sent Events (SSE)",
+      "AWS (EC2, ECS, ECR, ALB, VPC, S3, CloudFront, Lambda, RDS, IAM, Route 53)",
+    ],
+    githubUrl: "https://github.com/ashish44khanal",
+  },
+  {
+    id: "ai-studio",
+    title: "AI Studio",
+    subtitle: "Unified AI Engine Management Platform",
+    role: "Frontend Developer",
+    category: "ai",
+    categoryLabel: "AI Platform",
+    impactMetric: "Enterprise AI Studio",
+    impactDetail:
+      "Developed, tested, and delivered core frontend capabilities for integrating and managing diverse AI engines at Fusemachines.",
+    overview:
+      "Collaborated within the Frontend team to build and scale AI Studio—a unified platform for integrating and managing diverse AI engines.",
+    problem:
+      "Integrating, configuring, and monitoring diverse AI engines in a single enterprise interface demanded responsive data grids, real-time streaming telemetry, and reliable test coverage.",
+    solution:
+      "Developed, tested, and shipped core frontend modules using React, TanStack Query, TanStack Table, Tailwind CSS, ECharts, SSE streaming, and Jest.",
+    architectureSummary:
+      "React & Tailwind CSS modules coordinate server state with TanStack Query, render high-density tables and ECharts telemetry, stream live engine status via SSE, and verify quality with Jest.",
+    pipeline: [
+      {
+        id: "ui",
+        label: "React + Tailwind CSS",
+        detail: "Core workspace views for managing diverse AI engines",
+        layer: "client",
+      },
+      {
+        id: "state",
+        label: "TanStack Query & Table",
+        detail: "Server-state caching and structured engine/dataset grids",
+        layer: "gateway",
+      },
+      {
+        id: "stream",
+        label: "ECharts + SSE",
+        detail: "Real-time server-sent telemetry and interactive charts",
+        layer: "ai",
+      },
+      {
+        id: "qa",
+        label: "Jest Test Suite",
+        detail: "Automated testing for core frontend features",
+        layer: "worker",
+      },
+    ],
+    highlights: [
+      "Collaborated within the Frontend development team to build and scale AI Studio across diverse AI engines.",
+      "Served as Frontend Developer responsible for developing, testing, and delivering core platform features.",
+      "Built reliable UI workflows with React, Jest, TanStack Query, TanStack Table, Tailwind CSS, ECharts, and SSE.",
+    ],
+    technologies: [
+      "React",
+      "Jest",
+      "TanStack Query",
+      "TanStack Table",
+      "Tailwind CSS",
+      "ECharts",
+      "SSE",
+    ],
+    skillRefs: [
+      "React.js",
+      "TypeScript",
+      "Jest",
+      "TanStack Query",
+      "TanStack Table",
+      "Tailwind CSS",
+      "ECharts",
+      "Server-Sent Events (SSE)",
+    ],
+    githubUrl: "https://github.com/ashish44khanal",
+    liveUrl: "https://fusemachines.com/ai-products/ai-studio/",
+    liveLabel: "Platform Details",
+  },
+  {
+    id: "upwork-scraper",
+    title: "Upwork Scraper",
+    subtitle: "Open-Source Job Scraper & Chrome Extension",
+    role: "Creator & Open-Source Author",
+    category: "ai",
+    categoryLabel: "Open Source · AI",
+    impactMetric: "1,000+ Jobs / Day",
+    impactDetail:
+      "Fully open-source system scraping 1,000+ Upwork jobs daily via Nodriver CDP automation, FastAPI, Gemini extraction, and a React Manifest V3 Chrome extension.",
+    overview:
+      "Open-source scraper extracting 1,000+ Upwork jobs daily—combining a React + Vite Manifest V3 Chrome extension with a Dockerized FastAPI, Nodriver CDP, and Gemini extraction API.",
+    problem:
+      "Collecting 1,000+ structured Upwork jobs daily requires authenticated login automation, Cloudflare handling, GraphQL/DOM multi-page pagination, and clean HTML-to-JSON extraction.",
+    solution:
+      "Architected an open-source monorepo with extension_react (React 19, TypeScript, Tailwind CSS v4 Manifest V3 extension) and scraper_api (Dockerized FastAPI, Nodriver CDP network interception, and Gemini + Pydantic parsing).",
+    architectureSummary:
+      "The Manifest V3 React extension extracts/minifies DOM context while scraper_api orchestrates humanized Nodriver login, intercepts userJobSearch GraphQL paging (with DOM fallback), cleans modal HTML, and runs Gemini extraction into Pydantic schemas.",
+    pipeline: [
+      {
+        id: "extension",
+        label: "MV3 Chrome Extension",
+        detail: "React 19, TypeScript, Vite & Tailwind v4 popup + DOM minifier",
+        layer: "client",
+      },
+      {
+        id: "api",
+        label: "FastAPI + Docker API",
+        detail: "POST /api/v1/scrape/upwork endpoint with Pydantic schemas",
+        layer: "gateway",
+      },
+      {
+        id: "cdp",
+        label: "Nodriver CDP Engine",
+        detail: "Humanized login, Cloudflare wait & GraphQL userJobSearch paging",
+        layer: "worker",
+      },
+      {
+        id: "gemini",
+        label: "Gemini + Pydantic",
+        detail: "Cleans job modal HTML & extracts 1,000+ structured jobs daily",
+        layer: "ai",
+      },
+    ],
+    highlights: [
+      "Scrapes 1,000+ Upwork jobs daily with Nodriver CDP network interception (userJobSearch GraphQL pagination + DOM fallback) and humanized login automation.",
+      "Combines a React 19 + TypeScript + Tailwind CSS v4 Manifest V3 Chrome extension (extension_react) with a Dockerized FastAPI backend (scraper_api).",
+      "Cleans job tile modal HTML server-side and parses structured job details into Pydantic schemas via Google Gemini.",
+    ],
+    technologies: [
+      "FastAPI",
+      "Nodriver (CDP)",
+      "Gemini",
+      "Pydantic",
+      "React",
+      "Chrome Extension (MV3)",
+      "Docker",
+    ],
+    skillRefs: [
+      "Python",
+      "FastAPI",
+      "React.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Pydantic",
+      "LLM Integration (Gemini)",
+      "Docker",
+      "GraphQL",
+      "Vite",
+    ],
+    githubUrl: "https://github.com/ashish44khanal/upwork_scraper_extension",
+    githubLabel: "GitHub Repo",
+  },
+  {
+    id: "ecomm-scraper",
+    title: "E-Comm Scraper",
+    subtitle: "High-Performance Data Extraction Engine",
+    role: "Sr. Engineer & Systems Architect",
+    category: "ai",
+    categoryLabel: "AI & Data Pipelines",
+    impactMetric: "800+ Records / <4h",
+    impactDetail:
+      "Processes authenticated marketplace data across Amazon, Wayfair, and Upwork with OTP & anti-bot resilience.",
+    overview:
+      "Distributed Redis Streams pipeline with LLM dynamic parsing, OTP automation, residential proxies, and anti-bot mitigation.",
+    problem:
+      "Extracting structured records behind authenticated, bot-protected marketplaces (Amazon, Wayfair, Upwork) breaks brittle CSS selectors and fails under rate limits or OTP challenges.",
+    solution:
+      "Designed an event-driven Redis Streams microservice pipeline combining nodriver, rnet, residential proxies, fingerprint rotation, OTP automation, and dynamic LLM parsing.",
+    architectureSummary:
+      "Redis Streams coordinates distributed extraction workers equipped with anti-bot transport, residential proxies, and OTP automation, feeding payloads into dynamic LLM parsers.",
+    pipeline: [
+      {
+        id: "session",
+        label: "Auth & OTP Automation",
+        detail: "Session management, residential proxies & fingerprint control",
+        layer: "client",
+      },
+      {
+        id: "extract",
+        label: "nodriver & rnet Workers",
+        detail: "Resilient multi-target browser & HTTP extraction",
+        layer: "gateway",
+      },
+      {
+        id: "stream",
+        label: "Redis Streams Bus",
+        detail: "Backpressure-safe job queuing & worker orchestration",
+        layer: "worker",
+      },
+      {
+        id: "llm",
+        label: "LLM Dynamic Parsing",
+        detail: "800+ structured records in <4h across 3 marketplaces",
+        layer: "ai",
+      },
+    ],
+    highlights: [
+      "Designed resilient microservices architecture with Redis Streams for decoupled worker execution.",
+      "Implemented LLM-driven dynamic parsing adapting cleanly across Amazon, Wayfair, and Upwork page mutations.",
+      "Solved authenticated session lifecycles with automated OTP handling, residential proxies, and fingerprinting mitigation.",
+    ],
+    technologies: ["Redis Streams", "LLMs", "nodriver", "rnet", "OTP Automation"],
+    skillRefs: [
+      "Python",
+      "Redis Streams",
+      "Microservices",
+      "Event-Driven Architecture",
+      "LLM Integration (Gemini)",
+    ],
     githubUrl: "https://github.com/ashish44khanal",
   },
 ];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    id: "languages",
-    title: "Languages",
-    code: "LANG // 01",
-    description: "Strongly typed application, systems, data, and query languages.",
-    items: [
-      { name: "TypeScript", context: "Primary full-stack & frontend architecture" },
-      { name: "JavaScript", context: "ESNext web & Node.js ecosystems" },
-      { name: "Python", context: "FastAPI, AI/RAG pipelines & extraction" },
-      { name: "Go", context: "High-concurrency microservices (Eyaatri)" },
-      { name: "SQL", context: "Relational schema & transactional queries" },
-      { name: "HTML", context: "Semantic WCAG-compliant document markup" },
-      { name: "CSS", context: "Modern layout, custom tokens & animations" },
-    ],
-  },
-  {
     id: "frontend",
-    title: "Frontend & Design Systems",
-    code: "UI // 02",
-    description: "Accessible component libraries, state orchestration, and real-time visualization.",
+    title: "Languages & Frontend",
+    code: "01 // UI",
     items: [
-      { name: "React.js", context: "Complex enterprise SPAs & AI Studio" },
-      { name: "Next.js", context: "App Router SSR/SSG & Time Magazine revamp" },
-      { name: "Tailwind CSS", context: "Token-driven scalable UI styling" },
-      { name: "TanStack Query", context: "Server-state caching & synchronization" },
-      { name: "TanStack Table", context: "High-density data grids in AI Studio" },
-      { name: "Redux Toolkit", context: "Predictable client state containers" },
-      { name: "React Hook Form", context: "Performant controlled & uncontrolled forms" },
-      { name: "Zod", context: "Runtime schema validation & type inference" },
-      { name: "shadcn/ui", context: "Composable accessible UI primitives" },
-      { name: "Headless UI", context: "Unstyled accessible interactive widgets" },
-      { name: "ECharts", context: "Interactive telemetry & AI metrics charts" },
+      { name: "TypeScript", context: "Primary full-stack & frontend language" },
+      { name: "JavaScript", context: "ESNext web & Node.js runtime" },
+      { name: "React.js", context: "Complex SPAs & AI Studio" },
+      { name: "Next.js", context: "App Router SSR/SSG & Time Magazine" },
+      { name: "Tailwind CSS", context: "Token-driven UI styling" },
+      { name: "TanStack Query", context: "Server-state synchronization" },
+      { name: "TanStack Table", context: "Data grids in AI Studio" },
+      { name: "Redux Toolkit", context: "Predictable client state" },
+      { name: "React Hook Form", context: "Performant form management" },
+      { name: "Zod", context: "Runtime schema validation" },
+      { name: "shadcn/ui", context: "Composable UI primitives" },
+      { name: "Headless UI", context: "Accessible interactive primitives" },
+      { name: "ECharts", context: "Telemetry & AI visualizations" },
       { name: "Design Systems", context: "~70% component dev/maintenance reduction" },
       { name: "Component Libraries", context: "Shared multi-portal UI packages" },
+      { name: "HTML", context: "Semantic WCAG-compliant markup" },
+      { name: "CSS", context: "Modern layout & tokens" },
     ],
   },
   {
     id: "backend",
-    title: "Backend, Messaging & Data",
-    code: "SYS // 03",
-    description: "Event-driven microservices, real-time streams, and relational persistence.",
+    title: "Backend & Data Systems",
+    code: "02 // SYS",
     items: [
+      { name: "Go", context: "High-concurrency microservices (Eyaatri)" },
+      { name: "Python", context: "FastAPI, AI/RAG & extraction pipelines" },
+      { name: "NestJS", context: "Modular TypeScript microservices" },
+      { name: "FastAPI", context: "High-throughput Python APIs (Sellish & Upwork Scraper)" },
+      { name: "Node.js", context: "Backend & BFF services" },
+      { name: "Express.js", context: "RESTful API services" },
       { name: "Microservices", context: "Domain decomposition & worker isolation" },
-      { name: "Event-Driven Architecture", context: "Async worker delegation & decoupling" },
-      { name: "NestJS", context: "Modular TypeScript backend services" },
-      { name: "FastAPI", context: "High-throughput Python APIs & ML services" },
-      { name: "Node.js", context: "Runtime for APIs & BFF layers" },
-      { name: "Express.js", context: "RESTful API routing & middleware" },
+      { name: "Event-Driven Architecture", context: "Async worker delegation" },
       { name: "PostgreSQL", context: "Transactional booking & financial ledgers" },
+      { name: "SQL", context: "Relational schema & query design" },
       { name: "Redis", context: "Low-latency caching & session state" },
-      { name: "Redis Streams", context: "800+ record distributed extraction bus" },
-      { name: "RabbitMQ", context: "Reliable async task & marketplace queues" },
-      { name: "Server-Sent Events (SSE)", context: "Live AI Studio & Sellish progress streams" },
-      { name: "GraphQL", context: "Typed federated queries (Apollo Client)" },
+      { name: "Redis Streams", context: "800+ record extraction bus" },
+      { name: "RabbitMQ", context: "Async marketplace task queues" },
+      { name: "Server-Sent Events (SSE)", context: "Real-time AI & listing streams" },
+      { name: "GraphQL", context: "Typed queries with Apollo Client & CDP interception" },
     ],
   },
   {
     id: "ai",
-    title: "AI, RAG & LLM Engineering",
-    code: "AI // 04",
-    description: "Production multimodal extraction, retrieval pipelines, and team enablement.",
+    title: "AI, RAG & LLM Pipelines",
+    code: "03 // AI",
     items: [
-      { name: "LangChain", context: "Orchestrated LLM chains & tool calling" },
-      { name: "Retrieval-Augmented Generation (RAG)", context: "End-to-end RAG apps & team workshops" },
-      { name: "LLM Integration (Gemini)", context: "Gemini 2.5 Flash vision & dynamic parsing" },
-      { name: "Vector Embeddings", context: "Semantic retrieval & similarity indexing" },
-      { name: "Vector Databases", context: "High-recall knowledge base storage" },
+      { name: "LangChain", context: "Orchestrated LLM chains & tools" },
+      { name: "Retrieval-Augmented Generation (RAG)", context: "RAG systems & team workshops" },
+      { name: "LLM Integration (Gemini)", context: "Gemini 2.5 Flash vision & structured scraping" },
+      { name: "Vector Embeddings", context: "Semantic retrieval indexing" },
+      { name: "Vector Databases", context: "Knowledge base storage" },
       { name: "Hugging Face", context: "Open-weights models & embeddings" },
-      { name: "Pydantic", context: "Deterministic structured LLM output schemas" },
+      { name: "Pydantic", context: "Structured LLM output schemas" },
     ],
   },
   {
     id: "cloud",
-    title: "Cloud, DevOps & Observability",
-    code: "OPS // 05",
-    description: "Cost-efficient AWS infrastructure, CI/CD pipelines, and full-stack telemetry.",
+    title: "Cloud, Observability & Craft",
+    code: "04 // OPS",
     items: [
       {
         name: "AWS (EC2, ECS, ECR, ALB, VPC, S3, CloudFront, Lambda, RDS, IAM, Route 53)",
-        context: "Production cloud infra & 30% FinOps savings",
+        context: "Production infra, GaadiNepal (4K+ daily) & 30% FinOps cut",
       },
-      { name: "Docker", context: "Containerized microservices & reproducible builds" },
-      { name: "GitHub Actions (CI/CD)", context: "Automated test, build & cloud deployment" },
-      { name: "Cloudflare Pages", context: "Edge static & full-stack hosting" },
-      { name: "Grafana Loki", context: "Centralized structured log aggregation" },
-      { name: "Prometheus", context: "Service metrics & alerting instrumentation" },
-      { name: "Grafana Tempo", context: "Distributed request tracing across workers" },
-    ],
-  },
-  {
-    id: "craft",
-    title: "Tooling, Testing & Leadership",
-    code: "LEAD // 06",
-    description: "Monorepo tooling, quality gates, mentorship, and cross-functional ownership.",
-    items: [
-      { name: "Monorepos", context: "Shared packages across apps & portals" },
-      { name: "Vite", context: "Fast ESM bundling & dev tooling" },
-      { name: "Webpack", context: "Custom module bundling & optimization" },
-      { name: "pnpm", context: "Workspace dependency management" },
-      { name: "npm", context: "Package lifecycle & registry tooling" },
-      { name: "Jest", context: "Unit & integration test suites" },
-      { name: "Technical Mentorship", context: "RAG sessions & engineering growth" },
-      { name: "Code Reviews", context: "Architectural consistency & quality bars" },
-      { name: "Agile/Scrum", context: "Iterative sprint planning & delivery" },
-      { name: "Technical Documentation", context: "ADRs, system specs & onboarding docs" },
-      { name: "Stakeholder Management", context: "Partnering with product & business dev" },
+      { name: "Docker", context: "Containerized microservices & Scraper API" },
+      { name: "GitHub Actions (CI/CD)", context: "Automated test & deployment pipelines" },
+      { name: "Cloudflare Pages", context: "Edge deployment" },
+      { name: "Grafana Loki", context: "Centralized log aggregation" },
+      { name: "Prometheus", context: "Service metrics & alerts" },
+      { name: "Grafana Tempo", context: "Distributed request tracing" },
+      { name: "Monorepos", context: "Shared multi-app workspaces" },
+      { name: "Vite", context: "Fast ESM tooling & MV3 extension build" },
+      { name: "Webpack", context: "Custom module bundling" },
+      { name: "pnpm", context: "Workspace package management" },
+      { name: "npm", context: "Package lifecycle tooling" },
+      { name: "Jest", context: "Unit & integration testing (AI Studio)" },
+      { name: "Technical Mentorship", context: "RAG workshops & team growth" },
+      { name: "Code Reviews", context: "Architecture & quality bars" },
+      { name: "Agile/Scrum", context: "Iterative engineering delivery" },
+      { name: "Technical Documentation", context: "System specs & onboarding" },
+      { name: "Stakeholder Management", context: "Product & business alignment" },
       { name: "Cross-functional Collaboration", context: "Design-to-engineering execution" },
     ],
   },
 ];
 
+const projectSkills = (id: string) =>
+  PROJECTS.find((p) => p.id === id)?.skillRefs ?? [];
+
 export const STACK_FILTERS = [
-  {
-    id: "all",
-    label: "All Capabilities",
-    skillRefs: [] as string[],
-  },
-  {
-    id: "metalogic",
-    label: "Metalogic Flight & FinOps",
-    skillRefs: EXPERIENCES[0].skillRefs,
-  },
-  {
-    id: "fusemachines",
-    label: "AI Studio & RAG",
-    skillRefs: EXPERIENCES[1].skillRefs,
-  },
-  {
-    id: "eyaatri",
-    label: "Eyaatri Platform",
-    skillRefs: PROJECTS[0].skillRefs,
-  },
-  {
-    id: "ecomm",
-    label: "E-Comm Scraper",
-    skillRefs: PROJECTS[1].skillRefs,
-  },
-  {
-    id: "sellish",
-    label: "Sellish AI Pipeline",
-    skillRefs: PROJECTS[2].skillRefs,
-  },
-  {
-    id: "time",
-    label: "Time Magazine",
-    skillRefs: PROJECTS[3].skillRefs,
-  },
+  { id: "all", label: "All", skillRefs: [] as string[] },
+  { id: "metalogic", label: "Metalogic", skillRefs: EXPERIENCES[0].skillRefs },
+  { id: "eyaatri", label: "Eyaatri", skillRefs: projectSkills("eyaatri") },
+  { id: "gaadinepal", label: "GaadiNepal", skillRefs: projectSkills("gaadinepal") },
+  { id: "time", label: "Time Magazine", skillRefs: projectSkills("time-magazine") },
+  { id: "sellish", label: "Sellish", skillRefs: projectSkills("sellish") },
+  { id: "ai-studio", label: "AI Studio", skillRefs: projectSkills("ai-studio") },
+  { id: "upwork-scraper", label: "Upwork Scraper", skillRefs: projectSkills("upwork-scraper") },
+  { id: "ecomm", label: "E-Comm Scraper", skillRefs: projectSkills("ecomm-scraper") },
 ];
